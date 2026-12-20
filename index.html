@@ -243,7 +243,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
       </div>
       <a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a>
     </div>
-    <div class="avatar"><img id="avatar" alt="Anavi"></div>
+    <div class="avatar"><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" loading="lazy"></div>
   </section>
 </main>
 
@@ -309,7 +309,6 @@ async function load() {
   const p = data?.profile || {};
   $('sPosts').textContent = fmt(p.count ?? items.length);
   $('sFollow').textContent = p.followers != null ? fmt(p.followers) : '–';
-  $('avatar').src = p.avatar || items[0].src;
   render();
 }
 const fmt = (n) => Intl.NumberFormat('en', {notation: 'compact'}).format(n);
