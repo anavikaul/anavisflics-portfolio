@@ -70,7 +70,7 @@ In **Settings → Environment Variables** add:
 | `IG_ACCESS_TOKEN` | the token from Step 3 |
 | `CRON_SECRET` | any long random text (protects the refresh endpoint) |
 | `IG_USER_ID` | optional, your Instagram account id if the site can't find it by itself |
-| `IG_MAX_POSTS` | optional, how many posts to show (default 60) |
+| `IG_MAX_POSTS` | optional, cap on how many posts to show (default: all) |
 
 Then **Deployments → ⋯ → Redeploy** so the variables take effect.
 

@@ -2,7 +2,8 @@
 import { getToken } from './_store.js';
 
 const VERSION = process.env.IG_API_VERSION || 'v26.0';
-const MAX = Number(process.env.IG_MAX_POSTS || 60);
+// Shows every post by default. Set IG_MAX_POSTS to cap it.
+const MAX = Number(process.env.IG_MAX_POSTS) || Infinity;
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}';
 
 async function ig(url) {
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
       .catch(() => ({}));
 
     const posts = [];
-    let next = `${BASE}/${me}/media?fields=${encodeURIComponent(FIELDS)}&limit=50&access_token=${t}`;
+    let next = `${BASE}/${me}/media?fields=${encodeURIComponent(FIELDS)}&limit=100&access_token=${t}`;
     while (next && posts.length < MAX) {
       const page = await ig(next);
       posts.push(...(page.data || []));
