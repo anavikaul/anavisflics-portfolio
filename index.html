@@ -64,7 +64,7 @@ html:not(.campage) .kit{display:none!important}
 .mcard{background:var(--paper);color:var(--paper-ink);padding:22px 24px;transform:rotate(-1deg);box-shadow:0 14px 30px #000a;min-height:180px}.mcard b{display:block;font:400 30px/1 var(--display);margin-bottom:10px}.mcard p{margin:0 0 10px;font-size:17px;line-height:1.45}.mcard small{font:12px var(--stamp);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .notes{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 22px}
 .note{position:relative;background:var(--paper);color:var(--paper-ink);padding:22px 18px 18px;box-shadow:0 10px 24px #0009}.note:nth-child(odd){transform:rotate(-1.2deg)}.note:nth-child(even){transform:rotate(1deg)}.note h4{margin:0 0 8px;font:400 22px/1.1 var(--display)}.note p{margin:0;font-size:15.5px;line-height:1.45}.note .tape{position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:#ffffffb0;transform:rotate(-3deg)}
-html:not(.apage) .reach{display:none!important}
+html:not(.hpage) .reach{display:none!important}.hpage .hero,.hpage #work,.hpage .counter{display:none!important}.hpage .reach{border-top:0;padding-top:clamp(20px,3vw,36px)}.hpage #navHi{text-decoration:underline;text-underline-offset:6px}
 .reach{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,4vw,40px) clamp(56px,8vw,100px);border-top:1px solid #ffffff14;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:start}
 .reach h2{margin:0 0 10px;font:400 clamp(36px,5vw,60px)/1 var(--display);filter:url(#ink)}
 .form{display:grid;gap:14px;margin-top:8px}.fld{display:grid;gap:6px;position:relative}.fld span{font:12px var(--stamp);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}.fld i{text-transform:none;letter-spacing:0;font-style:italic}
@@ -259,11 +259,13 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
 .close{position:absolute;top:0;right:0;z-index:2}
 
 @media(max-width:640px){
-  header nav a{display:none}
+  header{flex-wrap:wrap;row-gap:4px}
+  header nav{width:100%;margin:0 -8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}header nav::-webkit-scrollbar{display:none}
+  header nav a{padding:6px 8px;font-size:14px;white-space:nowrap;flex:none}
+  header nav .bulb{margin-left:auto;flex:none;font-size:0;gap:0;padding:0;min-height:0;width:34px;height:34px;justify-content:center}
   .frame{height:220px}
   .hint{padding-left:84px}
   .logo{font-size:19px}.logo span{font-size:21px}
-  .bulb{padding:9px 12px}
   .counter{left:10px;bottom:10px;padding:6px 9px}.counter b{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -275,6 +277,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script>if (/^\/coordinates\/?$/.test(location.pathname)) { document.documentElement.classList.add('cpage'); document.title = 'By the coordinates · Anavi Kaul Photography'; }
 if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList.add('apage'); document.title = 'About · Anavi Kaul Photography'; }
+if (/^\/say-hi\/?$/.test(location.pathname)) { document.documentElement.classList.add('hpage'); document.title = 'Say hi · Anavi Kaul Photography'; }
 if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classList.add('campage'); document.title = 'Camera · Anavi Kaul Photography'; }</script>
 </head>
 <body>
@@ -286,6 +289,7 @@ if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classLis
     <a href="/coordinates" id="navCoords">Coordinates</a>
     <a href="/camera" id="navCam">Camera</a>
     <a href="/about" id="navAbout">About</a>
+    <a href="/say-hi" id="navHi">Say hi</a>
     <button class="bulb" id="bulb" aria-pressed="false" title="Toggle the safelight"><i></i>Safelight</button>
   </nav>
 </header>
@@ -918,7 +922,7 @@ function renderPassport(places) {
     const ta = gf.querySelector('textarea'); ta.addEventListener('input', () => { $('gcnt').textContent = 280 - ta.value.length; });
     gf.addEventListener('submit', (e) => { e.preventDefault(); if (!gf.reportValidity()) return; post('/api/guestbook', gf, $('gmsg'), "Pinned! It'll show up on the wall once I've seen it."); });
   }
-  if (document.documentElement.classList.contains('apage')) {
+  if (document.documentElement.classList.contains('hpage')) {
     fetch('/api/guestbook').then((r) => r.json()).then(({notes}) => {
       if (!notes || !notes.length) return;
       $('wall').innerHTML = notes.map((n) => `<div class="pin-note">${esc(n.note)}<small>${esc(n.name)}${n.place ? ' · ' + esc(n.place) : ''}</small></div>`).join('');
