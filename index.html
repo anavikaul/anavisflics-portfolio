@@ -146,10 +146,13 @@ body.safelight .bulb i{background:#ff2200;box-shadow:0 0 14px 4px #ff2200}
 /* About / footer */
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,5vw,60px);max-width:1240px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px);align-items:center}
 .about h2{margin:0 0 14px;font:400 clamp(40px,6vw,72px)/1 var(--display);filter:url(#ink)}
+.about p+p{margin-top:-4px}
 .about p{color:var(--dim);font:17px/1.7 var(--type);max-width:52ch}
 .stats{display:flex;gap:36px;flex-wrap:wrap;margin:22px 0}
 .stats b{display:block;font:400 50px/1 var(--display);color:var(--ink)}
 .stats small{color:var(--dim);font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta.ghost{background:none;color:var(--ink);border:1px solid #ffffff55}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b0b0b;font-family:var(--type);text-decoration:none;padding:14px 22px;border-radius:99px;font-weight:600;min-height:44px}
 .avatar{position:relative;justify-self:center;width:100%;max-width:620px;background:#f4f4f2;padding:12px 12px 44px;transform:rotate(1.5deg);box-shadow:0 24px 60px #000a}
 .avatar img{width:100%;height:auto;display:block}
@@ -238,12 +241,14 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
   <section class="about" id="about">
     <div>
       <h2>Behind the <em class="it">lens.</em></h2>
-      <p>I'm Anavi. I shoot what catches the light: streets, faces, skies and small moments. This page refreshes itself whenever I post, so it's always the newest roll.</p>
+      <p>I'm Anavi Kaul, a documentary photographer and biomedical engineer. I grew up in Mumbai and now study Biomedical Engineering at Duke, where I build organ-on-a-chip models of kidney disease.</p>
+      <p>Under a microscope or behind a camera, I'm drawn to the same thing: looking closely at small, overlooked moments until they tell a story. I started out telling stories in words, writing about the unsung heroes of COVID-19 for Forbes India. Photography is how I keep telling them.</p>
+      <p>This page refreshes itself whenever I post, so it's always the newest roll.</p>
       <div class="stats">
         <div><b id="sPosts">–</b><small>posts</small></div>
         <div><b id="sFollow">–</b><small>followers</small></div>
       </div>
-      <a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a>
+      <div class="ctas"><a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a><a class="cta ghost" href="https://www.linkedin.com/in/anavikaul" rel="noopener">LinkedIn</a></div>
     </div>
     <figure class="avatar" style="margin:0"><i class="tape"></i><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" width="1600" height="898" loading="lazy"><figcaption>the one behind the camera</figcaption></figure>
   </section>
