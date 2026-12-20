@@ -145,7 +145,7 @@ body.safelight .bulb i{background:#ff2200;box-shadow:0 0 14px 4px #ff2200}
 .cell{position:relative;background:none;border:0;padding:0;text-align:left;color:#d6d6d4}
 .cell .ph{aspect-ratio:1;overflow:hidden;background:#000}
 .cell img{width:100%;height:100%;object-fit:cover;transition:filter 2.2s ease,transform .5s}
-.cell .num{display:block;font:12px var(--stamp);letter-spacing:.12em;margin-top:6px}
+.cell .num{display:block;font:12px var(--stamp);letter-spacing:.12em;margin-top:6px}.vloc{display:block;font:400 12px var(--stamp);letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px;opacity:.85}
 .cell .tag{position:absolute;top:8px;right:8px;background:#000a;color:#fff;font-size:12px;padding:2px 7px;border-radius:99px}
 .cell:hover img{transform:scale(1.04)}
 .cell svg.circ{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 10px);pointer-events:none;opacity:0}
@@ -340,6 +340,10 @@ function sampleRoll() {
 }
 
 /* ---------- Load the feed ---------- */
+// places.json loads alongside the feed; it tags each post with its city
+const placesP = fetch('places.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+let cityOf = new Map();
+const locOf = (p) => cityOf.get((String(p.link || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1]) || '';
 async function load() {
   let data = null;
   if (location.protocol.startsWith('http')) {
@@ -356,6 +360,7 @@ async function load() {
   const p = data?.profile || {};
   $('sPosts').textContent = fmt(p.count ?? items.length);
   $('sFollow').textContent = p.followers != null ? fmt(p.followers) : '–';
+  try { const pl = await placesP; cityOf = new Map(); (Array.isArray(pl) ? pl : []).forEach((x) => { if (x && x.city && !x.pinOnly) (x.posts || []).forEach((u) => { const c = (String(u).match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1]; if (c) cityOf.set(c, x.city); }); }); } catch {}
   render();
 }
 const fmt = (n) => Intl.NumberFormat('en', {notation: 'compact'}).format(n);
@@ -513,7 +518,7 @@ function show() {
     ? `<video src="${esc(m.video)}" poster="${esc(m.src)}" controls autoplay playsinline loop></video>`
     : `<div style="position:relative"><img src="${esc(m.src)}" alt="${esc(shortCap(p.caption))}"><span class="vstamp" style="right:clamp(18px,2.6vw,30px);bottom:clamp(40px,5.5vw,70px)">${dstamp(p.time)}</span></div>`) +
     (parts.length > 1 ? `<div class="dots">${parts.map((_, k) => `<button data-k="${k}" aria-label="Image ${k + 1} of ${parts.length}" aria-current="${k === sub}"></button>`).join('')}</div>` : '');
-  $('cap').textContent = p.caption || '';
+  $('cap').innerHTML = (locOf(p) ? `<span class="vloc">${esc(locOf(p))}</span>` : '') + esc(p.caption || '');
   $('when').textContent = `Frame ${frameNo(cur)} · ` + new Date(p.time).toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'});
   $('open').href = p.link;
 }
@@ -563,7 +568,7 @@ let placesRendered = false;
 async function renderPlaces() {
   if (placesRendered) return;
   let places = [];
-  try { const r = await fetch('places.json', {cache: 'no-cache'}); if (r.ok) places = await r.json(); } catch {}
+  try { places = await placesP; } catch {}
   places = (Array.isArray(places) ? places : []).filter((p) => p && p.city && isFinite(p.lat) && isFinite(p.lng));
   if (!places.length) return;
   placesRendered = true;
