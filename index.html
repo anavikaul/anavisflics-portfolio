@@ -35,6 +35,14 @@ em.it{font:italic 400 1.06em/1 var(--ital)}
 .coords h2{margin:0 0 10px;font:400 clamp(40px,7vw,84px)/1 var(--display);filter:url(#ink)}
 .mapwrap{position:relative;max-width:1240px;margin:0 auto 56px}.mapwrap .map{margin:0 auto}.tally{position:absolute;right:18px;bottom:18px;z-index:500;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.35);padding:10px 14px 8px;font-family:"Share Tech Mono",monospace;color:#fff;text-align:right;line-height:1;pointer-events:none}.tally b{font-family:Gloock,serif;font-weight:400;font-size:44px}.tally span{font-size:18px;margin-left:6px;opacity:.75}.tally small{display:block;font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-top:6px;opacity:.75}
 .cpage .hero,.cpage #work,.cpage #about,.cpage .counter{display:none!important}.cpage #coordinates{padding-top:clamp(20px,3vw,36px);border-top:0;min-height:80vh}.cpage #navCoords,.apage #navAbout{text-decoration:underline;text-underline-offset:6px}.apage .hero,.apage #work,.apage .counter{display:none!important}.apage #about{padding-top:clamp(20px,3vw,36px);border-top:0;min-height:80vh}html:not(.apage) #about{display:none!important}
+.kit{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) clamp(56px,8vw,100px)}.kwrap h2{margin:0 0 10px;font:400 clamp(40px,6vw,72px)/1 var(--display);filter:url(#ink)}.kit .cwrap{padding:0}
+.camwrap{position:relative;max-width:820px;margin:0 auto;color:var(--ink)}.cam{display:block;width:100%;height:auto}.cam .lab text{font:400 26px var(--display)}.cam .lab .sm{font:13px var(--stamp);letter-spacing:.2em}.cam .lab .xs{font:11px var(--stamp);letter-spacing:.15em}
+.hot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:13px var(--stamp);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 0 0 #ffffff66;animation:ping 2.4s infinite}
+.hot:hover,.hot:focus-visible,.hot[aria-expanded="true"]{background:var(--ink);color:var(--bg);animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 #ffffff55}70%{box-shadow:0 0 0 12px #ffffff00}100%{box-shadow:0 0 0 0 #ffffff00}}
+.pop{position:absolute;z-index:5;width:min(280px,80vw);background:var(--paper);color:var(--paper-ink);padding:14px 16px 12px;box-shadow:0 14px 30px #000a;transform:translate(-50%,calc(-100% - 24px)) rotate(-1deg);pointer-events:none}.pop b{display:block;font:400 20px/1.1 var(--display);margin-bottom:6px}.pop p{margin:0;font-size:15px;line-height:1.4}.pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-8px;width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
+.pop.below{transform:translate(-50%,24px) rotate(1deg)}.pop.below::after{top:-8px;bottom:auto}
+html:not(.apage) .kit{display:none!important}
 .cnote{color:var(--dim);font-size:17px;margin:0 0 28px}
 .map{height:clamp(320px,55vh,560px);max-width:1240px;margin:0 auto 56px;background:#111;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
 @media(min-width:1300px){.map{border:1px solid #ffffff1a}}
@@ -292,6 +300,40 @@ if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList
       <div class="ctas"><a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a><a class="cta ghost" href="https://www.linkedin.com/in/anavikaul" rel="noopener">LinkedIn</a></div>
     </div>
     <figure class="avatar" style="margin:0"><i class="tape"></i><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" width="1600" height="898" loading="lazy"><figcaption>the one behind the camera</figcaption></figure>
+  </section>
+  <section class="kit" id="kit">
+    <div class="cwrap kwrap">
+      <h2>In my <em class="it">bag.</em></h2>
+      <p class="cnote">My camera is a Canon EOS M100. Tap the numbers to look around it.</p>
+    </div>
+    <div class="camwrap" id="camwrap">
+      <svg class="cam" viewBox="0 0 640 400" role="img" aria-label="Pencil sketch of a Canon EOS M100">
+        <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+        <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="2.4">
+            <path d="M70 132 Q70 112 92 112 L208 112 L222 92 L322 92 L336 112 L548 112 Q572 112 572 136 L572 318 Q572 342 548 342 L94 342 Q70 342 70 318 Z"/>
+            <path d="M74 136 Q75 116 95 115 L209 116 M546 116 Q568 117 568 138" opacity=".5"/>
+            <rect x="232" y="78" width="80" height="16" rx="4"/>
+            <ellipse cx="452" cy="104" rx="46" ry="11"/><path d="M406 104 L406 116 M498 104 L498 116"/>
+            <ellipse cx="520" cy="96" rx="20" ry="6"/><path d="M500 96 L500 106 Q520 114 540 106 L540 96"/>
+            <circle cx="272" cy="228" r="104"/><circle cx="272" cy="228" r="98" opacity=".5"/>
+            <circle cx="272" cy="228" r="84"/><circle cx="272" cy="228" r="62"/><circle cx="272" cy="228" r="40"/>
+            <circle cx="272" cy="228" r="20"/>
+            <path d="M246 206 Q258 196 274 198" opacity=".7"/><path d="M254 216 Q262 210 270 211" opacity=".5"/>
+            <rect x="96" y="140" width="34" height="22" rx="4"/><circle cx="113" cy="151" r="5"/>
+            <path d="M572 170 L590 170 L590 290 L572 290"/><path d="M581 184 L581 276" opacity=".5"/>
+            <path d="M108 300 q6 -8 12 0 M104 296 q10 -14 20 0 M100 292 q14 -20 28 0"/>
+          </g>
+          
+          <g class="lab" stroke="none" fill="currentColor">
+            <text x="402" y="186">Canon</text><text x="402" y="212" class="sm">EOS M100</text>
+            <text x="252" y="234" class="xs">EF-M</text>
+          </g>
+        </g>
+      </svg>
+      <button class="hot" style="left:70.62%;top:26.00%" data-t="Mode dial" data-d="Auto, P, Tv, Av and M, plus scene and creative modes. Av lets me pick the aperture and the camera handles the rest." aria-label="Mode dial"><span>1</span></button><button class="hot" style="left:81.25%;top:24.00%" data-t="Shutter button" data-d="Half-press to focus, full press to fire. Up to 6.1 frames a second." aria-label="Shutter button"><span>2</span></button><button class="hot" style="left:42.50%;top:21.50%" data-t="Pop-up flash" data-d="Hides in the top plate and pops up when the light runs out." aria-label="Pop-up flash"><span>3</span></button><button class="hot" style="left:30.00%;top:42.50%" data-t="EF-M lens mount" data-d="Canon's compact mirrorless mount, small enough to fit in a jacket pocket." aria-label="EF-M lens mount"><span>4</span></button><button class="hot" style="left:42.50%;top:57.00%" data-t="24.2 MP APS-C sensor" data-d="Same size sensor as bigger DSLRs, with Dual Pixel autofocus and a DIGIC 7 processor. ISO 100 to 25,600." aria-label="24.2 MP APS-C sensor"><span>5</span></button><button class="hot" style="left:92.19%;top:57.50%" data-t="Flip-up touchscreen" data-d="3-inch touchscreen that tilts 180°. Tap to focus and shoot, and it doubles as a selfie screen." aria-label="Flip-up touchscreen"><span>6</span></button><button class="hot" style="left:17.81%;top:74.00%" data-t="Wi-Fi, Bluetooth, NFC" data-d="Sends photos straight from the camera to a phone, ready to post." aria-label="Wi-Fi, Bluetooth, NFC"><span>7</span></button><button class="hot" style="left:17.66%;top:37.75%" data-t="Full HD video" data-d="1080p at up to 60 frames a second, with a stereo mic on top." aria-label="Full HD video"><span>8</span></button>
+      <div class="pop" id="pop" role="status" hidden><b></b><p></p></div>
+    </div>
   </section>
 </main>
 
@@ -619,6 +661,27 @@ async function renderPlaces() {
   };
   document.body.appendChild(s1);
 }
+
+/* ---------- Camera sketch pop-ups ---------- */
+(() => {
+  const wrap = $('camwrap'), pop = $('pop'); if (!wrap) return;
+  let open = null;
+  const show = (b) => {
+    wrap.querySelectorAll('.hot').forEach((h) => h.setAttribute('aria-expanded', h === b));
+    pop.querySelector('b').textContent = b.dataset.t; pop.querySelector('p').textContent = b.dataset.d;
+    const top = parseFloat(b.style.top); pop.hidden = false;
+    const W = wrap.clientWidth, pw = pop.offsetWidth, x = parseFloat(b.style.left) / 100 * W, cx = Math.min(Math.max(x, pw / 2 + 4), W - pw / 2 - 4);
+    pop.classList.toggle('below', top < 45); pop.style.left = cx + 'px'; pop.style.top = b.style.top; pop.style.setProperty('--ax', (pw / 2 + x - cx) + 'px'); open = b;
+  };
+  const hide = () => { pop.hidden = true; open = null; wrap.querySelectorAll('.hot').forEach((h) => h.setAttribute('aria-expanded', false)); };
+  wrap.querySelectorAll('.hot').forEach((b) => {
+    b.addEventListener('mouseenter', () => show(b));
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', (e) => { e.stopPropagation(); show(b); });
+  });
+  wrap.addEventListener('mouseleave', hide);
+  document.addEventListener('click', (e) => { if (open && !wrap.contains(e.target)) hide(); });
+})();
 
 load();
 }
