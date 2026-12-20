@@ -95,3 +95,11 @@ Then **Deployments → ⋯ → Redeploy** so the variables take effect.
 - Texts (headline, about, footer) are plain HTML in `index.html`.
 - Colours live at the top of the `<style>` block (`--red` is the safelight accent).
 - Your own domain: Vercel → **Settings → Domains**.
+
+## Real capture dates (taken.json)
+
+Posts often go up on Instagram long after the photo was taken. `taken.json` maps a post's shortcode
+(the part after `/p/` in its link) to the local date and time the photo was actually taken, found by
+matching each post against Google Photos. When a post is listed there, its date stamp and its place in
+the chronology use that date; otherwise the Instagram posting date is used. Add a line for new posts
+the same way, e.g. `"DhIXESUkxAC": "2026-12-19T18:16"`.

@@ -342,6 +342,9 @@ function sampleRoll() {
 /* ---------- Load the feed ---------- */
 // places.json loads alongside the feed; it tags each post with its city
 const placesP = fetch('places.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+// taken.json maps a post's shortcode to the day the photo was actually taken (from Google Photos),
+// because posts often go up on Instagram long after the shot. Stamps and order use it when present.
+const takenP = fetch('taken.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 let cityOf = new Map();
 const locOf = (p) => cityOf.get((String(p.link || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1]) || '';
 async function load() {
@@ -354,6 +357,14 @@ async function load() {
   }
   const live = Boolean(data?.items?.length);
   items = live ? data.items : sampleRoll();
+  if (live) {
+    try {
+      const tk = await takenP;
+      items.forEach((p) => { p.posted = p.time; const c = (String(p.link || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1]; if (c && tk && tk[c]) p.time = tk[c]; });
+      const ts = (p) => { const t = new Date(p.time).getTime(); return isFinite(t) ? t : 0; };
+      items = items.map((p, i) => [p, i]).sort((x, y) => ts(y[0]) - ts(x[0]) || x[1] - y[1]).map((x) => x[0]);
+    } catch {}
+  }
   $('live').classList.toggle('demo', !live);
   $('liveText').textContent = live ? `Live from Instagram · synced ${ago(data.syncedAt)}` : 'Sample roll · connect Instagram to go live';
   $('foot').textContent = live ? `Synced from Instagram @${data.profile?.username || HANDLE}` : 'Showing sample photos until Instagram is connected';
