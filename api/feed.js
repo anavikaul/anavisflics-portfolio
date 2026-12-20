@@ -52,7 +52,8 @@ export default async function handler(req, res) {
       video: p.media_type === 'VIDEO' ? p.media_url : null,
       caption: p.caption || '',
       link: p.permalink,
-      time: p.timestamp,
+      // Instagram sends '+0000'; Safari only parses '+00:00', so normalise to ISO.
+      time: p.timestamp ? new Date(p.timestamp.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')).toISOString() : null,
       children: (p.children?.data || []).map((c) => ({
         type: c.media_type,
         src: c.media_type === 'VIDEO' ? c.thumbnail_url : c.media_url,
