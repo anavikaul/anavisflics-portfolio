@@ -607,5 +607,103 @@
    "https://www.instagram.com/p/DRaZsMjEc5l/",
    "https://www.instagram.com/p/DRaZOnhkTXe/"
   ]
+ },
+ {
+  "city": "Canada",
+  "country": "",
+  "lat": 45.4215,
+  "lng": -75.6972,
+  "pinOnly": true
+ },
+ {
+  "city": "Spain",
+  "country": "",
+  "lat": 40.4168,
+  "lng": -3.7038,
+  "pinOnly": true
+ },
+ {
+  "city": "Portugal",
+  "country": "",
+  "lat": 38.7223,
+  "lng": -9.1393,
+  "pinOnly": true
+ },
+ {
+  "city": "Belgium",
+  "country": "",
+  "lat": 50.8503,
+  "lng": 4.3517,
+  "pinOnly": true
+ },
+ {
+  "city": "Netherlands",
+  "country": "",
+  "lat": 52.3676,
+  "lng": 4.9041,
+  "pinOnly": true
+ },
+ {
+  "city": "Germany",
+  "country": "",
+  "lat": 52.52,
+  "lng": 13.405,
+  "pinOnly": true
+ },
+ {
+  "city": "Switzerland",
+  "country": "",
+  "lat": 46.948,
+  "lng": 7.4474,
+  "pinOnly": true
+ },
+ {
+  "city": "Italy",
+  "country": "",
+  "lat": 41.9028,
+  "lng": 12.4964,
+  "pinOnly": true
+ },
+ {
+  "city": "Greece",
+  "country": "",
+  "lat": 37.9838,
+  "lng": 23.7275,
+  "pinOnly": true
+ },
+ {
+  "city": "Cyprus",
+  "country": "",
+  "lat": 35.1856,
+  "lng": 33.3823,
+  "pinOnly": true
+ },
+ {
+  "city": "United Arab Emirates",
+  "country": "",
+  "lat": 25.2048,
+  "lng": 55.2708,
+  "pinOnly": true
+ },
+ {
+  "city": "Thailand",
+  "country": "",
+  "lat": 13.7563,
+  "lng": 100.5018,
+  "pinOnly": true
+ },
+ {
+  "city": "Malaysia",
+  "country": "",
+  "lat": 3.139,
+  "lng": 101.6869,
+  "pinOnly": true
+ },
+ {
+  "city": "Singapore",
+  "country": "",
+  "lat": 1.3521,
+  "lng": 103.8198,
+  "pinOnly": true
  }
 ]
