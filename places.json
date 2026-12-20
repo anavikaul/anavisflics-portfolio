@@ -7,7 +7,8 @@
   "posts": [
    "https://www.instagram.com/p/DhIXESUkxAC/",
    "https://www.instagram.com/p/DhIWc0fTNOC/"
-  ]
+  ],
+  "nation": "India"
  },
  {
   "city": "Srinagar",
@@ -41,7 +42,8 @@
    "https://www.instagram.com/p/DhIRwHClfga/",
    "https://www.instagram.com/p/DhIPWrtB2sk/",
    "https://www.instagram.com/p/DhIPKShBucz/"
-  ]
+  ],
+  "nation": "India"
  },
  {
   "city": "Gulmarg",
@@ -63,7 +65,8 @@
    "https://www.instagram.com/p/DhIM9QEhy80/",
    "https://www.instagram.com/p/DhIMLh_lWr1/",
    "https://www.instagram.com/p/DhIL3CGhT3O/"
-  ]
+  ],
+  "nation": "India"
  },
  {
   "city": "Mumbai",
@@ -78,7 +81,8 @@
    "https://www.instagram.com/p/DSfwTtdjMVY/",
    "https://www.instagram.com/p/DSfwP8LjARf/",
    "https://www.instagram.com/p/DSbjZVOCLny/"
-  ]
+  ],
+  "nation": "India"
  },
  {
   "city": "Durham",
@@ -178,7 +182,8 @@
    "https://www.instagram.com/p/DRaYcHUkbKy/",
    "https://www.instagram.com/p/DRaYaKsEZ7f/",
    "https://www.instagram.com/p/DRaYXrjkSZG/"
-  ]
+  ],
+  "nation": "USA"
  },
  {
   "city": "New York",
@@ -217,7 +222,8 @@
    "https://www.instagram.com/p/DgTbiM-h7lg/",
    "https://www.instagram.com/p/DgTaeYTBUIO/",
    "https://www.instagram.com/p/DgTaF8hhwMt/"
-  ]
+  ],
+  "nation": "USA"
  },
  {
   "city": "Boston",
@@ -267,7 +273,8 @@
    "https://www.instagram.com/p/DgOaHicFUKV/",
    "https://www.instagram.com/p/DgOZ4tlBQ7_/",
    "https://www.instagram.com/p/DgMViGQhD07/"
-  ]
+  ],
+  "nation": "USA"
  },
  {
   "city": "San Juan",
@@ -333,7 +340,8 @@
    "https://www.instagram.com/p/DVpKsa7DFcJ/",
    "https://www.instagram.com/p/DVpKo2cjIHw/",
    "https://www.instagram.com/p/DVpKi6sjKmK/"
-  ]
+  ],
+  "nation": "USA"
  },
  {
   "city": "Udaipur",
@@ -437,7 +445,8 @@
    "https://www.instagram.com/p/DSnZfjujLJ0/",
    "https://www.instagram.com/p/DSnZcyxDMkA/",
    "https://www.instagram.com/p/DSiFTxADO0g/"
-  ]
+  ],
+  "nation": "India"
  },
  {
   "city": "Prague",
@@ -456,7 +465,8 @@
    "https://www.instagram.com/p/DRjA_tkgGlQ/",
    "https://www.instagram.com/p/DRi_-dnDvnS/",
    "https://www.instagram.com/p/DRi_1WdDoI3/"
-  ]
+  ],
+  "nation": "Czech Republic"
  },
  {
   "city": "Český Krumlov",
@@ -473,7 +483,8 @@
    "https://www.instagram.com/p/DRjJMPDAEKP/",
    "https://www.instagram.com/p/DRjJAMMAMa2/",
    "https://www.instagram.com/p/DRjI94QgBLU/"
-  ]
+  ],
+  "nation": "Czech Republic"
  },
  {
   "city": "Budapest",
@@ -483,7 +494,8 @@
   "posts": [
    "https://www.instagram.com/p/DRjIu9hgJbf/",
    "https://www.instagram.com/p/DRjIol9gP-A/"
-  ]
+  ],
+  "nation": "Hungary"
  },
  {
   "city": "Austria",
@@ -514,7 +526,8 @@
    "https://www.instagram.com/p/DRjFVJkAG7y/",
    "https://www.instagram.com/p/DRjFELvAPdT/",
    "https://www.instagram.com/p/DRjE9PxgM87/"
-  ]
+  ],
+  "nation": "Austria"
  },
  {
   "city": "Niagara Falls",
@@ -527,7 +540,8 @@
    "https://www.instagram.com/p/DRi_ITbDAdN/",
    "https://www.instagram.com/p/DRi_EKxDLRk/",
    "https://www.instagram.com/p/DRi-9VDDCuY/"
-  ]
+  ],
+  "nation": "USA"
  },
  {
   "city": "French Riviera",
@@ -579,7 +593,8 @@
    "https://www.instagram.com/p/DRab1MLkoGK/",
    "https://www.instagram.com/p/DRabxHekktI/",
    "https://www.instagram.com/p/DRabtAAErVI/"
-  ]
+  ],
+  "nation": "France"
  },
  {
   "city": "Paris",
@@ -606,104 +621,119 @@
    "https://www.instagram.com/p/DRaZzmBEeQ9/",
    "https://www.instagram.com/p/DRaZsMjEc5l/",
    "https://www.instagram.com/p/DRaZOnhkTXe/"
-  ]
+  ],
+  "nation": "France"
  },
  {
   "city": "Canada",
   "country": "",
   "lat": 45.4215,
   "lng": -75.6972,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Canada"
  },
  {
   "city": "Spain",
   "country": "",
   "lat": 40.4168,
   "lng": -3.7038,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Spain"
  },
  {
   "city": "Portugal",
   "country": "",
   "lat": 38.7223,
   "lng": -9.1393,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Portugal"
  },
  {
   "city": "Belgium",
   "country": "",
   "lat": 50.8503,
   "lng": 4.3517,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Belgium"
  },
  {
   "city": "Netherlands",
   "country": "",
   "lat": 52.3676,
   "lng": 4.9041,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Netherlands"
  },
  {
   "city": "Germany",
   "country": "",
   "lat": 52.52,
   "lng": 13.405,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Germany"
  },
  {
   "city": "Switzerland",
   "country": "",
   "lat": 46.948,
   "lng": 7.4474,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Switzerland"
  },
  {
   "city": "Italy",
   "country": "",
   "lat": 41.9028,
   "lng": 12.4964,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Italy"
  },
  {
   "city": "Greece",
   "country": "",
   "lat": 37.9838,
   "lng": 23.7275,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Greece"
  },
  {
   "city": "Cyprus",
   "country": "",
   "lat": 35.1856,
   "lng": 33.3823,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Cyprus"
  },
  {
   "city": "United Arab Emirates",
   "country": "",
   "lat": 25.2048,
   "lng": 55.2708,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "United Arab Emirates"
  },
  {
   "city": "Thailand",
   "country": "",
   "lat": 13.7563,
   "lng": 100.5018,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Thailand"
  },
  {
   "city": "Malaysia",
   "country": "",
   "lat": 3.139,
   "lng": 101.6869,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Malaysia"
  },
  {
   "city": "Singapore",
   "country": "",
   "lat": 1.3521,
   "lng": 103.8198,
-  "pinOnly": true
+  "pinOnly": true,
+  "nation": "Singapore"
  }
 ]
