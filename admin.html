@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inbox · Anavi Kaul Photography</title>
+<style>
+  body{margin:0;background:#0b0b0b;color:#f2f2f0;font:17px/1.5 Georgia,serif;padding:24px clamp(16px,4vw,48px) 60px}
+  h1{font-weight:400;font-size:40px;margin:0 0 6px}h2{font-weight:400;font-size:26px;margin:40px 0 12px;border-bottom:1px solid #ffffff22;padding-bottom:6px}
+  .muted{color:#9a9a98}.card{background:#f1efe8;color:#111;padding:14px 16px;margin:0 0 12px;max-width:760px}
+  .meta{font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+  .msg{white-space:pre-wrap}button{font:15px Georgia,serif;padding:6px 14px;border-radius:99px;border:1px solid #111;background:#111;color:#f1efe8;cursor:pointer;margin:10px 8px 0 0}button.ghost{background:none;color:#111}
+  #login input{font:17px Georgia,serif;padding:10px 12px;width:min(360px,80vw);background:#161616;color:#fff;border:1px solid #ffffff44}#login button{background:#f2f2f0;color:#111}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<h1>Inbox</h1>
+<p class="muted">Private page for enquiries and guestbook notes. <a href="/">Back to the site</a></p>
+<form id="login"><input id="key" type="password" placeholder="Admin key" autocomplete="current-password"> <button>Open</button> <span id="err" class="muted"></span></form>
+<div id="app" hidden>
+  <h2>Guestbook notes waiting <span id="nP" class="muted"></span></h2><div id="pending"></div>
+  <h2>Enquiries <span id="nI" class="muted"></span></h2><div id="inbox"></div>
+  <h2>On the wall <span id="nA" class="muted"></span></h2><div id="approved"></div>
+  <p><button class="ghost" id="logout" style="color:#f2f2f0;border-color:#f2f2f0">Lock</button></p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let key = sessionStorage.getItem('adminKey') || '';
+const api = (method, body) => fetch('/api/admin', {method, headers: {'x-admin-key': key, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const when = (iso) => new Date(iso).toLocaleString();
+function card(meta, text, buttons) {
+  const c = el('div', 'card'); c.append(el('div', 'meta', meta), el('div', 'msg', text));
+  buttons.forEach(([label, action, id, ghost]) => { const b = el('button', ghost ? 'ghost' : '', label); b.onclick = async () => { b.disabled = true; await api('POST', {action, id}); load(); }; c.append(b); });
+  return c;
+}
+async function load() {
+  const r = await api('GET');
+  if (r.status === 401) { sessionStorage.removeItem('adminKey'); $('app').hidden = true; $('login').hidden = false; $('err').textContent = 'That key did not work.'; return; }
+  const d = await r.json();
+  if (!r.ok) { $('err').textContent = d.error || 'Error'; return; }
+  $('login').hidden = true; $('app').hidden = false;
+  const fill = (id, rows, make, n) => { const box = $(id); box.replaceChildren(...(rows.length ? rows.map(make) : [el('p', 'muted', 'Nothing here.')])); $(n).textContent = '(' + rows.length + ')'; };
+  fill('pending', d.pending, (x) => card(`${x.name}${x.place ? ' · ' + x.place : ''} · ${when(x.at)}`, x.note, [['Approve', 'approve', x.id], ['Delete', 'reject', x.id, true]]), 'nP');
+  fill('inbox', d.inbox, (x) => { const c = card(`${x.kind} · ${x.name} · ${when(x.at)}`, x.message, [['Delete', 'deleteMsg', x.id, true]]); const a = el('a', '', x.email); a.href = 'mailto:' + encodeURIComponent(x.email).replace('%40', '@'); const p = el('div', 'meta'); p.append('Reply to: ', a); c.insertBefore(p, c.children[1]); return c; }, 'nI');
+  fill('approved', d.approved, (x) => card(`${x.name}${x.place ? ' · ' + x.place : ''} · ${when(x.at)}`, x.note, [['Take down', 'unpublish', x.id, true]]), 'nA');
+}
+$('login').onsubmit = (e) => { e.preventDefault(); key = $('key').value.trim(); sessionStorage.setItem('adminKey', key); $('err').textContent = ''; load(); };
+$('logout').onclick = () => { sessionStorage.removeItem('adminKey'); location.reload(); };
+if (key) load();
+</script>
+</body>
+</html>

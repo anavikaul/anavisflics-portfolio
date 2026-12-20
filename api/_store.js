@@ -8,7 +8,7 @@ const KEY = 'ig:token';
 
 export const hasStore = Boolean(REDIS_URL && REDIS_TOKEN);
 
-async function redis(...command) {
+export async function redis(...command) {
   const res = await fetch(REDIS_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },

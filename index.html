@@ -64,6 +64,30 @@ html:not(.campage) .kit{display:none!important}
 .mcard{background:var(--paper);color:var(--paper-ink);padding:22px 24px;transform:rotate(-1deg);box-shadow:0 14px 30px #000a;min-height:180px}.mcard b{display:block;font:400 30px/1 var(--display);margin-bottom:10px}.mcard p{margin:0 0 10px;font-size:17px;line-height:1.45}.mcard small{font:12px var(--stamp);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .notes{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 22px}
 .note{position:relative;background:var(--paper);color:var(--paper-ink);padding:22px 18px 18px;box-shadow:0 10px 24px #0009}.note:nth-child(odd){transform:rotate(-1.2deg)}.note:nth-child(even){transform:rotate(1deg)}.note h4{margin:0 0 8px;font:400 22px/1.1 var(--display)}.note p{margin:0;font-size:15.5px;line-height:1.45}.note .tape{position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:#ffffffb0;transform:rotate(-3deg)}
+html:not(.apage) .reach{display:none!important}
+.reach{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,4vw,40px) clamp(56px,8vw,100px);border-top:1px solid #ffffff14;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:start}
+.reach h2{margin:0 0 10px;font:400 clamp(36px,5vw,60px)/1 var(--display);filter:url(#ink)}
+.form{display:grid;gap:14px;margin-top:8px}.fld{display:grid;gap:6px;position:relative}.fld span{font:12px var(--stamp);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}.fld i{text-transform:none;letter-spacing:0;font-style:italic}
+.fld input,.fld textarea{background:transparent;border:0;border-bottom:1px solid #ffffff44;color:var(--ink);font:18px/1.4 var(--body);padding:8px 2px;border-radius:0;resize:vertical}.fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.cnt{position:absolute;right:2px;bottom:8px;font:11px var(--stamp);color:var(--dim)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds input{position:absolute;opacity:0}.kinds span{display:inline-block;padding:8px 14px;border:1px solid #ffffff44;border-radius:99px;cursor:pointer;font-size:15px}.kinds input:checked+span{background:var(--ink);color:var(--bg)}.kinds input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.form .cta{justify-self:start;border:0;cursor:pointer;font-size:16px}.form .cta.ghost{border:1px solid #ffffff55}.form .cta:disabled{opacity:.5}
+.fmsg{margin:0;min-height:1.4em;font:italic 400 18px var(--ital);color:var(--dim)}
+.line{position:relative;display:flex;flex-wrap:wrap;gap:26px 18px;padding:30px 4px 20px;margin:14px 0 18px;border-top:1px solid #ffffff55;min-height:90px}
+.line .none{color:var(--dim);font-style:italic;margin:0}
+.pin-note{position:relative;flex:1 1 180px;max-width:260px;background:var(--paper);color:var(--paper-ink);padding:18px 14px 12px;box-shadow:0 10px 22px #0009;font:22px/1.15 var(--hand)}.pin-note:nth-child(3n+1){transform:rotate(-2deg)}.pin-note:nth-child(3n+2){transform:rotate(1.5deg)}.pin-note:nth-child(3n){transform:rotate(-.5deg)}
+.pin-note::before{content:"";position:absolute;top:-24px;left:50%;width:10px;height:30px;margin-left:-5px;background:linear-gradient(90deg,#bbb,#fff 50%,#999);border-radius:2px;box-shadow:0 2px 3px #0008}
+.pin-note small{display:block;margin-top:10px;font:11px var(--stamp);letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.passport{max-width:1240px;margin:0 auto 56px;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:0;filter:drop-shadow(0 16px 30px #000c)}
+@media(max-width:700px){.passport{grid-template-columns:1fr}}
+.pp-cover{background:#1a1a1a;border:1px solid #ffffff22;border-radius:10px 0 0 10px;padding:28px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:var(--ink);min-height:220px;background-image:radial-gradient(circle at 50% 42%,transparent 38px,#ffffff10 39px,transparent 41px)}
+.pp-cover b{font:400 32px/1 var(--display)}.pp-cover small{font:12px var(--stamp);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.pp-page{background:#f1efe8;color:#1b1b1b;border-radius:0 10px 10px 0;padding:22px;display:flex;flex-wrap:wrap;gap:14px 10px;align-content:flex-start;background-image:repeating-linear-gradient(0deg,transparent 0 27px,#00000010 27px 28px)}
+@media(max-width:700px){.pp-cover{border-radius:10px 10px 0 0}.pp-page{border-radius:0 0 10px 10px}}
+.stamp{--rot:0deg;display:inline-grid;place-items:center;text-align:center;border:2.5px solid currentColor;padding:8px 12px;min-width:96px;min-height:60px;transform:rotate(var(--rot));opacity:.82;font:12px/1.15 var(--stamp);letter-spacing:.12em;text-transform:uppercase;filter:url(#ink);mix-blend-mode:multiply}
+.stamp b{display:block;font:400 17px/1.05 var(--display);letter-spacing:.01em;text-transform:none;margin:2px 0}.stamp.round{border-radius:50%;min-width:100px;min-height:100px;padding:10px}.stamp.oval{border-radius:50%/40%;min-width:118px}.stamp.double{box-shadow:inset 0 0 0 3px #f1efe8,inset 0 0 0 4.5px currentColor}
+.stamp.empty{border-style:dashed;opacity:.35;color:#666}
 .cnote{color:var(--dim);font-size:17px;margin:0 0 28px}
 .map{height:clamp(320px,55vh,560px);max-width:1240px;margin:0 auto 56px;background:#111;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
 @media(min-width:1300px){.map{border:1px solid #ffffff1a}}
@@ -307,6 +331,10 @@ if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classLis
       <p class="cnote">Everywhere I've been. Solid pins have photos: tap one to jump to that city.</p>
     </div>
     <div class="mapwrap"><div class="map" id="map" aria-label="Map of places Anavi has been"></div><div class="tally" id="tally" hidden><b id="tallyN">0</b><span>/ 195</span><small>countries</small></div></div>
+    <div class="passport" id="passport" hidden>
+      <div class="pp-cover"><span class="caps">Passport</span><b>Anavi Kaul</b><small>Stamps collected <span id="ppN">0</span> / 195</small></div>
+      <div class="pp-page" id="ppStamps"></div>
+    </div>
     <div class="cities" id="cities"></div>
   </section>
 
@@ -323,6 +351,36 @@ if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classLis
       <div class="ctas"><a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a><a class="cta ghost" href="https://www.linkedin.com/in/anavikaul" rel="noopener">LinkedIn</a></div>
     </div>
     <figure class="avatar" style="margin:0"><i class="tape"></i><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" width="1600" height="898" loading="lazy"><figcaption>the one behind the camera</figcaption></figure>
+  </section>
+  <section class="reach" id="reach">
+    <div class="enquire">
+      <h2>Prints &amp; <em class="it">shoots.</em></h2>
+      <p class="cnote">Want a print of something here, or a shoot of your own? Drop me a line and I'll get back to you.</p>
+      <form id="cform" class="form" novalidate>
+        <div class="kinds" role="radiogroup" aria-label="What is this about">
+          <label><input type="radio" name="kind" value="prints" checked><span>A print</span></label>
+          <label><input type="radio" name="kind" value="shoot"><span>Book a shoot</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+        </div>
+        <label class="fld"><span>Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+        <label class="fld"><span>Your email</span><input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+        <label class="fld"><span>Message</span><textarea name="message" rows="4" maxlength="2000" placeholder="Which photo, what size, or what you have in mind" required></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="cta" type="submit">Send</button><p class="fmsg" id="cmsg" role="status"></p>
+      </form>
+    </div>
+    <div class="wallbox">
+      <h2>The darkroom <em class="it">wall.</em></h2>
+      <p class="cnote">Pin a note for me. Notes go up once I've seen them.</p>
+      <div class="line" id="wall"><p class="none">No notes yet. Be the first to pin one.</p></div>
+      <form id="gform" class="form" novalidate>
+        <label class="fld"><span>Your name</span><input name="name" maxlength="40" required></label>
+        <label class="fld"><span>Where you're from <i>(optional)</i></span><input name="place" maxlength="40"></label>
+        <label class="fld"><span>Your note</span><textarea name="note" rows="3" maxlength="280" required></textarea><small class="cnt" id="gcnt">280</small></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="cta ghost" type="submit">Pin it</button><p class="fmsg" id="gmsg" role="status"></p>
+      </form>
+    </div>
   </section>
   <section class="kit" id="kit">
     <div class="cwrap kwrap">
@@ -689,6 +747,7 @@ async function renderPlaces() {
   places = (Array.isArray(places) ? places : []).filter((p) => p && p.city && isFinite(p.lat) && isFinite(p.lng));
   if (!places.length) return;
   placesRendered = true;
+  renderPassport(places);
   // assign each post to one place: an explicit link wins, otherwise the narrowest matching date range
   const byCode = new Map();
   places.forEach((pl, k) => (pl.posts || []).forEach((u) => { const c = shortcode(u); if (c) byCode.set(c, k); }));
@@ -796,6 +855,45 @@ async function renderPlaces() {
   }
   dial.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) pick(+b.dataset.m); });
   pick(4);
+})();
+
+/* ---------- Passport stamps ---------- */
+function renderPassport(places) {
+  const box = $('ppStamps'); if (!box) return;
+  const nations = [...new Set(places.map((p) => p.nation || p.country || p.city))];
+  const shapes = ['', 'round', 'oval', 'double', 'round', '', 'oval', 'double'];
+  const words = ['Arrival', 'Entry', 'Visited', 'Admitted', 'Arrived', 'Entered'];
+  let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  box.innerHTML = nations.map((c, i) => `<span class="stamp ${shapes[i % shapes.length]}" style="--rot:${(rnd() * 16 - 8).toFixed(1)}deg">${words[i % words.length]}<b>${esc(c)}</b>№ ${String(i + 1).padStart(3, '0')}</span>`).join('') +
+    `<span class="stamp empty" style="--rot:-2deg">Next stop<b>?</b>${195 - nations.length} to go</span>`;
+  $('ppN').textContent = nations.length; $('passport').hidden = false;
+}
+
+/* ---------- Enquiry form + darkroom wall ---------- */
+(() => {
+  const opened = Date.now();
+  const post = async (url, form, msgEl, okText) => {
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; msgEl.textContent = 'Sending…';
+    const body = Object.fromEntries(new FormData(form)); body.t = opened;
+    try {
+      const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { form.reset(); msgEl.textContent = okText; } else msgEl.textContent = j.error || 'Something went wrong. Please try again.';
+    } catch { msgEl.textContent = 'Could not send. Check your connection and try again.'; }
+    btn.disabled = false;
+  };
+  const cf = $('cform'), gf = $('gform');
+  if (cf) cf.addEventListener('submit', (e) => { e.preventDefault(); if (!cf.reportValidity()) return; post('/api/contact', cf, $('cmsg'), "Thanks! Your message is in. I'll reply by email soon."); });
+  if (gf) {
+    const ta = gf.querySelector('textarea'); ta.addEventListener('input', () => { $('gcnt').textContent = 280 - ta.value.length; });
+    gf.addEventListener('submit', (e) => { e.preventDefault(); if (!gf.reportValidity()) return; post('/api/guestbook', gf, $('gmsg'), "Pinned! It'll show up on the wall once I've seen it."); });
+  }
+  if (document.documentElement.classList.contains('apage')) {
+    fetch('/api/guestbook').then((r) => r.json()).then(({notes}) => {
+      if (!notes || !notes.length) return;
+      $('wall').innerHTML = notes.map((n) => `<div class="pin-note">${esc(n.note)}<small>${esc(n.name)}${n.place ? ' · ' + esc(n.place) : ''}</small></div>`).join('');
+    }).catch(() => {});
+  }
 })();
 
 load();
