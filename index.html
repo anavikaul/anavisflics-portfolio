@@ -578,12 +578,13 @@ async function renderPlaces() {
   const nations = new Set(places.map((pl) => pl.nation || pl.country || pl.city));
   $('tallyN').textContent = nations.size; $('tally').hidden = false;
   $('coordinates').hidden = false;
-  // map (Leaflet + CARTO tiles, rendered in black and white)
+  // map (Leaflet + Esri dark grey tiles, no key needed)
   const s1 = document.createElement('script');
   s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
   s1.onload = () => {
     const map = L.map('map', {scrollWheelZoom: false, worldCopyJump: true});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom: 18, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom: 16}).addTo(map);
     const pts = places.map((pl, k) => {
       const m = L.marker([+pl.lat, +pl.lng], {icon: L.divIcon({className: '', html: `<div class="pin${groups[k].length ? '' : ' empty'}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8]})}).addTo(map);
       m.bindTooltip(esc(pl.city) + (pl.pinOnly ? ' <em>· been here</em>' : ''), {className: 'ptip', direction: 'top', offset: [0, -10]});
