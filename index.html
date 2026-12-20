@@ -570,9 +570,9 @@ moreIO.observe($('sentinel'));
 $('seeMoreBtn').addEventListener('click', () => { cap = items.length; $('seeMore').hidden = true; moreFn(); });
 $('yr').textContent = new Date().getFullYear();
 /* ---------- By the coordinates ---------- */
-// Places live in places.json. Each place: city, country, lat, lng, optional "dates" ranges and "posts" links.
+// Places live in places.json. Coordinates are deliberately approximate (random points near each city centre), never where a photo was taken. Each place: city, country, lat, lng, optional "dates" ranges and "posts" links.
 const shortcode = (u) => (String(u || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1];
-const fmtLL = (lat, lng) => `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(4)}° ${lng >= 0 ? 'E' : 'W'}`;
+const fmtLL = (lat, lng) => `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? 'E' : 'W'}`;
 const dayStart = (d) => new Date(d + (d.length <= 7 ? '-01' : '') + 'T00:00:00Z').getTime();
 const dayEnd = (d) => { if (!d || d === 'now') return Infinity; if (d.length <= 7) { const [y, m] = d.split('-').map(Number); return Date.UTC(y, m, 1) - 1; } return new Date(d + 'T23:59:59Z').getTime(); };
 let placesRendered = false;

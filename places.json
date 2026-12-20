@@ -2,8 +2,8 @@
  {
   "city": "Jammu",
   "country": "India",
-  "lat": 32.7266,
-  "lng": 74.857,
+  "lat": 32.7175,
+  "lng": 74.8443,
   "posts": [
    "https://www.instagram.com/p/DhIXESUkxAC/"
   ],
@@ -12,8 +12,8 @@
  {
   "city": "Srinagar",
   "country": "India",
-  "lat": 34.0837,
-  "lng": 74.7973,
+  "lat": 34.1123,
+  "lng": 74.7853,
   "posts": [
    "https://www.instagram.com/p/DhIWc0fTNOC/",
    "https://www.instagram.com/p/DhIWay_zTPu/",
@@ -48,8 +48,8 @@
  {
   "city": "Gulmarg",
   "country": "India",
-  "lat": 34.0484,
-  "lng": 74.3805,
+  "lat": 34.0779,
+  "lng": 74.383,
   "posts": [
    "https://www.instagram.com/p/DhIPCv_B-K_/",
    "https://www.instagram.com/p/DhIO4cghqNt/",
@@ -71,8 +71,8 @@
  {
   "city": "Mumbai",
   "country": "India",
-  "lat": 19.076,
-  "lng": 72.8777,
+  "lat": 19.0939,
+  "lng": 72.9063,
   "posts": [
    "https://www.instagram.com/p/DhDaSS2TLrS/",
    "https://www.instagram.com/p/DhDaKD7E44Q/",
@@ -87,8 +87,8 @@
  {
   "city": "Durham",
   "country": "North Carolina",
-  "lat": 35.994,
-  "lng": -78.8986,
+  "lat": 35.9923,
+  "lng": -78.907,
   "posts": [
    "https://www.instagram.com/p/DgieR_9sd5o/",
    "https://www.instagram.com/p/DgieKWtMMdD/",
@@ -187,8 +187,8 @@
  {
   "city": "New York",
   "country": "New York",
-  "lat": 40.7128,
-  "lng": -74.006,
+  "lat": 40.6982,
+  "lng": -74.0154,
   "posts": [
    "https://www.instagram.com/p/DgTdbGUh1to/",
    "https://www.instagram.com/p/DgTdWHPBSMf/",
@@ -227,8 +227,8 @@
  {
   "city": "Boston",
   "country": "Massachusetts",
-  "lat": 42.3601,
-  "lng": -71.0589,
+  "lat": 42.3894,
+  "lng": -71.0466,
   "posts": [
    "https://www.instagram.com/p/DgRRq3rhaGs/",
    "https://www.instagram.com/p/DgQs0iKBzR_/",
@@ -279,8 +279,8 @@
  {
   "city": "San Juan",
   "country": "Puerto Rico",
-  "lat": 18.4655,
-  "lng": -66.1057,
+  "lat": 18.4938,
+  "lng": -66.0878,
   "posts": [
    "https://www.instagram.com/p/DV1n-7-DLQk/",
    "https://www.instagram.com/p/DV1n3zjAX4W/",
@@ -346,8 +346,8 @@
  {
   "city": "Udaipur",
   "country": "India",
-  "lat": 24.5854,
-  "lng": 73.7125,
+  "lat": 24.5782,
+  "lng": 73.7283,
   "posts": [
    "https://www.instagram.com/p/DSuNHq7jBLR/",
    "https://www.instagram.com/p/DSuMwNVDNd4/",
@@ -451,8 +451,8 @@
  {
   "city": "Prague",
   "country": "Czech Republic",
-  "lat": 50.0755,
-  "lng": 14.4378,
+  "lat": 50.0781,
+  "lng": 14.4488,
   "posts": [
    "https://www.instagram.com/p/DRjLK5HDvyJ/",
    "https://www.instagram.com/p/DRjLCs7jqlI/",
@@ -471,8 +471,8 @@
  {
   "city": "Český Krumlov",
   "country": "Czech Republic",
-  "lat": 48.8127,
-  "lng": 14.3175,
+  "lat": 48.8337,
+  "lng": 14.3475,
   "posts": [
    "https://www.instagram.com/p/DRjKEI0AB8s/",
    "https://www.instagram.com/p/DRjKA-dAGw3/",
@@ -489,8 +489,8 @@
  {
   "city": "Budapest",
   "country": "Hungary",
-  "lat": 47.4979,
-  "lng": 19.0402,
+  "lat": 47.4873,
+  "lng": 19.0664,
   "posts": [
    "https://www.instagram.com/p/DRjIu9hgJbf/",
    "https://www.instagram.com/p/DRjIol9gP-A/"
@@ -500,8 +500,8 @@
  {
   "city": "Austria",
   "country": "",
-  "lat": 47.5162,
-  "lng": 14.5501,
+  "lat": 47.5004,
+  "lng": 14.5602,
   "posts": [
    "https://www.instagram.com/p/DRjISXKgFBk/",
    "https://www.instagram.com/p/DRjIGwbACsI/",
@@ -532,8 +532,8 @@
  {
   "city": "Niagara Falls",
   "country": "New York",
-  "lat": 43.0962,
-  "lng": -79.0377,
+  "lat": 43.1159,
+  "lng": -79.0415,
   "posts": [
    "https://www.instagram.com/p/DRi_VjFjtgB/",
    "https://www.instagram.com/p/DRi_O7ujJdu/",
@@ -546,8 +546,8 @@
  {
   "city": "French Riviera",
   "country": "France",
-  "lat": 43.705,
-  "lng": 7.31,
+  "lat": 43.7093,
+  "lng": 7.3383,
   "posts": [
    "https://www.instagram.com/p/DRahBlKEuWl/",
    "https://www.instagram.com/p/DRag07Ykun6/",
@@ -599,8 +599,8 @@
  {
   "city": "Paris",
   "country": "France",
-  "lat": 48.8566,
-  "lng": 2.3522,
+  "lat": 48.8711,
+  "lng": 2.3377,
   "posts": [
    "https://www.instagram.com/p/DRabj52krwt/",
    "https://www.instagram.com/p/DRabfr7kiuj/",
