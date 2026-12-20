@@ -42,7 +42,28 @@ em.it{font:italic 400 1.06em/1 var(--ital)}
 @keyframes ping{0%{box-shadow:0 0 0 0 #ffffff55}70%{box-shadow:0 0 0 12px #ffffff00}100%{box-shadow:0 0 0 0 #ffffff00}}
 .pop{position:absolute;z-index:5;width:min(280px,80vw);background:var(--paper);color:var(--paper-ink);padding:14px 16px 12px;box-shadow:0 14px 30px #000a;transform:translate(-50%,calc(-100% - 24px)) rotate(-1deg);pointer-events:none}.pop b{display:block;font:400 20px/1.1 var(--display);margin-bottom:6px}.pop p{margin:0;font-size:15px;line-height:1.4}.pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-8px;width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
 .pop.below{transform:translate(-50%,24px) rotate(1deg)}.pop.below::after{top:-8px;bottom:auto}
-html:not(.apage) .kit{display:none!important}
+html:not(.campage) .kit{display:none!important}
+.campage .hero,.campage #work,.campage .counter{display:none!important}.campage #navCam{text-decoration:underline;text-underline-offset:6px}.campage .kit{padding-top:clamp(20px,3vw,36px)}html:not(.campage) .camsheet{display:none!important}
+.camsheet{padding:0 0 clamp(56px,8vw,110px);border-top:1px solid #ffffff14;padding-top:clamp(40px,6vw,80px)}.camsheet h2{margin:0 0 10px;font:400 clamp(40px,6vw,72px)/1 var(--display);filter:url(#ink)}.sub3{margin:clamp(48px,7vw,90px) 0 18px;font:400 clamp(30px,4vw,48px)/1 var(--display);filter:url(#ink)}
+.tri{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.tv-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;border:10px solid #f2f0ea;box-shadow:0 18px 40px #000b}.tv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .35s,opacity .35s}
+#tvBlur{-webkit-mask-image:radial-gradient(ellipse 34% 40% at 50% 50%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 34% 40% at 50% 50%,transparent 55%,#000 100%)}
+.tv-grain{position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:0;pointer-events:none;transition:opacity .35s}
+.tv-stamp{position:absolute;right:12px;bottom:10px;font:14px var(--stamp);color:#fff;text-shadow:0 0 6px #fff8;letter-spacing:.08em}
+.meter{margin-top:22px;position:relative;padding:0 6px}.mscale{display:flex;justify-content:space-between;font:12px var(--stamp);color:var(--dim);border-bottom:1px solid #ffffff44;padding-bottom:6px}.mscale span{width:1px;display:flex;justify-content:center}
+.needle{position:absolute;top:18px;left:50%;width:2px;height:16px;background:var(--ink);box-shadow:0 0 8px #fff;transform:translateX(-50%);transition:left .35s}.meter small{display:block;margin-top:22px;font:12px var(--stamp);letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.sl{display:block;margin-bottom:26px}.sl-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.sl-h b{font:400 24px var(--display)}.sl-h output{font:18px var(--stamp);letter-spacing:.06em}.sl-n{display:block;color:var(--dim);font-size:15px;margin-top:8px;min-height:2.6em}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px 10%) center/100% 10px no-repeat,linear-gradient(#ffffff33,#ffffff33) center/100% 1px no-repeat;cursor:pointer}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}.sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.tri-tip{font:italic 400 19px/1.35 var(--ital);color:var(--dim);border-left:1px solid #ffffff33;padding-left:14px}
+.modes{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,48px);align-items:center}
+.mdial{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:2px solid var(--ink);background:repeating-conic-gradient(from 0deg,#ffffff22 0 1deg,transparent 1deg 6deg);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.modes .mdial-wrap{position:relative}.mdial-wrap::before{content:"";position:absolute;left:50%;top:-14px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--ink);z-index:2}.mdial::after{content:"";position:absolute;inset:30%;border-radius:50%;border:1px solid #ffffff44;background:var(--bg)}
+.mdial button{position:absolute;left:50%;top:50%;width:64px;height:30px;margin:-15px 0 0 -32px;background:none;border:0;color:var(--dim);font:16px var(--stamp);letter-spacing:.06em;cursor:pointer;z-index:1}.mdial button[aria-selected="true"]{color:var(--ink);text-shadow:0 0 8px #fff}
+.modes-wrap{position:relative}.mpoint{position:absolute}
+.mcard{background:var(--paper);color:var(--paper-ink);padding:22px 24px;transform:rotate(-1deg);box-shadow:0 14px 30px #000a;min-height:180px}.mcard b{display:block;font:400 30px/1 var(--display);margin-bottom:10px}.mcard p{margin:0 0 10px;font-size:17px;line-height:1.45}.mcard small{font:12px var(--stamp);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.notes{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 22px}
+.note{position:relative;background:var(--paper);color:var(--paper-ink);padding:22px 18px 18px;box-shadow:0 10px 24px #0009}.note:nth-child(odd){transform:rotate(-1.2deg)}.note:nth-child(even){transform:rotate(1deg)}.note h4{margin:0 0 8px;font:400 22px/1.1 var(--display)}.note p{margin:0;font-size:15.5px;line-height:1.45}.note .tape{position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:#ffffffb0;transform:rotate(-3deg)}
 .cnote{color:var(--dim);font-size:17px;margin:0 0 28px}
 .map{height:clamp(320px,55vh,560px);max-width:1240px;margin:0 auto 56px;background:#111;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
 @media(min-width:1300px){.map{border:1px solid #ffffff1a}}
@@ -230,7 +251,8 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script>if (/^\/coordinates\/?$/.test(location.pathname)) { document.documentElement.classList.add('cpage'); document.title = 'By the coordinates · Anavi Kaul Photography'; }
-if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList.add('apage'); document.title = 'About · Anavi Kaul Photography'; }</script>
+if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList.add('apage'); document.title = 'About · Anavi Kaul Photography'; }
+if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classList.add('campage'); document.title = 'Camera · Anavi Kaul Photography'; }</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></svg>
@@ -239,6 +261,7 @@ if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList
   <nav>
     <a href="/#work">Work</a>
     <a href="/coordinates" id="navCoords">Coordinates</a>
+    <a href="/camera" id="navCam">Camera</a>
     <a href="/about" id="navAbout">About</a>
     <button class="bulb" id="bulb" aria-pressed="false" title="Toggle the safelight"><i></i>Safelight</button>
   </nav>
@@ -336,8 +359,42 @@ if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList
           </g>
         </g>
       </svg>
-      <button class="hot" style="left:27.19%;top:16.59%" data-t="Mode dial" data-d="Auto, P, Tv, Av and M, plus scene and creative modes. Av lets you pick the aperture and the camera handles the rest." aria-label="Mode dial"><span>1</span></button><button class="hot" style="left:43.44%;top:20.98%" data-t="Shutter button" data-d="Half-press to focus, full press to fire. The ring around it zooms when shooting. Up to 6.1 frames a second." aria-label="Shutter button"><span>2</span></button><button class="hot" style="left:77.50%;top:10.24%" data-t="Pop-up flash" data-d="Springs up on a hinge from the top plate when the light runs out." aria-label="Pop-up flash"><span>3</span></button><button class="hot" style="left:41.72%;top:36.59%" data-t="EF-M 15–45mm kit lens" data-d="f/3.5–6.3 with image stabilisation. Twist the ring to go from wide to short telephoto; it collapses small when off." aria-label="EF-M 15–45mm kit lens"><span>4</span></button><button class="hot" style="left:55.47%;top:58.05%" data-t="24.2 MP APS-C sensor" data-d="Same size sensor as bigger DSLRs, with Dual Pixel autofocus and a DIGIC 7 processor. ISO 100 to 25,600." aria-label="24.2 MP APS-C sensor"><span>5</span></button><button class="hot" style="left:92.19%;top:76.83%" data-t="Flip-up touchscreen" data-d="3-inch touchscreen on the back that tilts 180°. Tap to focus and shoot, and it doubles as a selfie screen." aria-label="Flip-up touchscreen"><span>6</span></button><button class="hot" style="left:92.19%;top:52.44%" data-t="Wi-Fi, Bluetooth, NFC" data-d="Sends photos straight from the camera to a phone, ready to post." aria-label="Wi-Fi, Bluetooth, NFC"><span>7</span></button><button class="hot" style="left:16.25%;top:24.39%" data-t="Movie button" data-d="The red dot. One press to record Full HD video at up to 60 frames a second, with a stereo mic on top." aria-label="Movie button"><span>8</span></button>
+      <button class="hot" style="left:27.19%;top:16.59%" data-t="Mode dial" data-d="Turn it between Scene Intelligent Auto, the stills modes and movie. P, Tv, Av, M and Creative Assist are picked on the touchscreen." aria-label="Mode dial"><span>1</span></button><button class="hot" style="left:43.44%;top:20.98%" data-t="Shutter button" data-d="Half-press to focus, full press to fire. The dial around it changes settings like aperture or shutter speed. Up to 6.1 frames a second." aria-label="Shutter button"><span>2</span></button><button class="hot" style="left:77.50%;top:10.24%" data-t="Pop-up flash" data-d="Springs up on a hinge from the top plate when the light runs out." aria-label="Pop-up flash"><span>3</span></button><button class="hot" style="left:41.72%;top:36.59%" data-t="EF-M 15–45mm kit lens" data-d="f/3.5–6.3 with image stabilisation. Twist the ring to go from wide to short telephoto; it collapses small when off." aria-label="EF-M 15–45mm kit lens"><span>4</span></button><button class="hot" style="left:55.47%;top:58.05%" data-t="24.2 MP APS-C sensor" data-d="Same size sensor as bigger DSLRs, with Dual Pixel autofocus and a DIGIC 7 processor. ISO 100 to 25,600." aria-label="24.2 MP APS-C sensor"><span>5</span></button><button class="hot" style="left:92.19%;top:76.83%" data-t="Flip-up touchscreen" data-d="3-inch touchscreen on the back that tilts 180°. Tap to focus and shoot, and it doubles as a selfie screen." aria-label="Flip-up touchscreen"><span>6</span></button><button class="hot" style="left:92.19%;top:52.44%" data-t="Wi-Fi, Bluetooth, NFC" data-d="Sends photos straight from the camera to a phone, ready to post." aria-label="Wi-Fi, Bluetooth, NFC"><span>7</span></button><button class="hot" style="left:16.25%;top:24.39%" data-t="Movie button" data-d="The red dot. One press to record Full HD video at up to 60 frames a second, with a stereo mic on top." aria-label="Movie button"><span>8</span></button>
       <div class="pop" id="pop" role="status" hidden><b></b><p></p></div>
+    </div>
+  </section>
+  <section class="camsheet" id="camera">
+    <div class="cwrap">
+      <h2>The <em class="it">cheat sheet.</em></h2>
+      <p class="cnote">Everything I wish I'd known on day one with the M100. Slide the dials and watch the photo change.</p>
+    </div>
+    <div class="tri">
+      <div class="tri-view">
+        <div class="tv-frame" id="tvFrame"><img id="tvSharp" alt="Preview photo"><img id="tvBlur" alt="" aria-hidden="true"><i class="tv-grain" id="tvGrain"></i><span class="tv-stamp" id="tvStamp"></span></div>
+        <div class="meter" aria-label="Light meter"><div class="mscale"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span></div><i class="needle" id="needle"></i><small id="meterTxt">Exposed just right</small></div>
+      </div>
+      <div class="tri-ctrl">
+        <label class="sl"><span class="sl-h"><b>Aperture</b><output id="oAp"></output></span><input type="range" id="rAp" min="0" max="9" step="1" value="4"><span class="sl-n" id="nAp"></span></label>
+        <label class="sl"><span class="sl-h"><b>Shutter speed</b><output id="oSh"></output></span><input type="range" id="rSh" min="0" max="13" step="1" value="5"><span class="sl-n" id="nSh"></span></label>
+        <label class="sl"><span class="sl-h"><b>ISO</b><output id="oIso"></output></span><input type="range" id="rIso" min="0" max="8" step="1" value="2"><span class="sl-n" id="nIso"></span></label>
+        <p class="tri-tip">Each full step on any dial doubles or halves the light. Brighten one, darken another, and the exposure stays the same while the look changes.</p>
+      </div>
+    </div>
+    <div class="cwrap"><h3 class="sub3">Pick a <em class="it">mode.</em></h3></div>
+    <div class="modes">
+      <div class="mdial-wrap"><div class="mdial" id="mdial" role="tablist" aria-label="Shooting modes"></div></div>
+      <div class="mcard" id="mcard" role="tabpanel"><b></b><p></p><small></small></div>
+    </div>
+    <div class="cwrap"><h3 class="sub3">Pocket <em class="it">notes.</em></h3></div>
+    <div class="notes">
+      <article class="note"><i class="tape"></i><h4>Tap to focus</h4><p>Touch your subject on the screen and the M100 focuses there. Turn on touch shutter and the same tap takes the picture.</p></article>
+      <article class="note"><i class="tape"></i><h4>One-Shot or Servo</h4><p>One-Shot locks focus for still scenes. Servo keeps tracking a moving subject, like dancers, concerts or traffic.</p></article>
+      <article class="note"><i class="tape"></i><h4>Shoot RAW + JPEG</h4><p>The JPEG is ready to share. The RAW keeps far more detail in the shadows and highlights for editing moody night scenes.</p></article>
+      <article class="note"><i class="tape"></i><h4>Nudge the exposure</h4><p>In Av or Tv, exposure compensation goes ±3 stops. Try −0.7 at night so the lights don't blow out.</p></article>
+      <article class="note"><i class="tape"></i><h4>ISO by the light</h4><p>100–400 in daylight. 1600–3200 is fine at night. Past 6400 the grain starts to show.</p></article>
+      <article class="note"><i class="tape"></i><h4>Shutter rules of thumb</h4><p>1/250 s or faster freezes motion. Below 1/30 s, brace yourself or use a tripod. Slow it right down for light trails.</p></article>
+      <article class="note"><i class="tape"></i><h4>Know the kit lens</h4><p>The 15–45mm opens to f/3.5 at 15mm and f/6.3 at 45mm. Zoom out when you want the most light and the softest background.</p></article>
+      <article class="note"><i class="tape"></i><h4>Burst mode</h4><p>Up to 6.1 frames a second with focus locked, or about 4 frames a second while Servo keeps tracking.</p></article>
     </div>
   </section>
 </main>
@@ -420,6 +477,7 @@ async function load() {
   $('sPosts').textContent = fmt(p.count ?? items.length);
   $('sFollow').textContent = p.followers != null ? fmt(p.followers) : '–';
   try { const pl = await placesP; cityOf = new Map(); (Array.isArray(pl) ? pl : []).forEach((x) => { if (x && x.city && !x.pinOnly) (x.posts || []).forEach((u) => { const c = (String(u).match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1]; if (c) cityOf.set(c, x.city); }); }); } catch {}
+  if (window.setCamPreview) { const pv = items.find((p) => p.type === 'IMAGE' && locOf(p) === 'Udaipur') || items.find((p) => p.type === 'IMAGE') || items[0]; if (pv) setCamPreview(pv.src); }
   render();
 }
 const fmt = (n) => Intl.NumberFormat('en', {notation: 'compact'}).format(n);
@@ -686,6 +744,58 @@ async function renderPlaces() {
   });
   wrap.addEventListener('mouseleave', hide);
   document.addEventListener('click', (e) => { if (open && !wrap.contains(e.target)) hide(); });
+})();
+
+/* ---------- Camera cheat sheet ---------- */
+(() => {
+  if (!$('rAp')) return;
+  const AP = [3.5, 4, 4.5, 5, 5.6, 6.3, 8, 11, 16, 22];
+  const SH = [1/4000, 1/2000, 1/1000, 1/500, 1/250, 1/125, 1/60, 1/30, 1/15, 1/8, 1/4, 1/2, 1, 2];
+  const ISO = [100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600];
+  const shTxt = (t) => (t >= 1 ? t + ' s' : '1/' + Math.round(1 / t));
+  const apNote = (f) => f <= 4 ? 'Wide open: lots of light and a soft, blurry background. Only at the 15mm end on the kit lens.' : f <= 6.3 ? 'The middle ground: a little background blur, sharp subject.' : f <= 11 ? 'Street and landscape territory: most of the scene in focus.' : 'Everything sharp front to back, but very little light gets in.';
+  const shNote = (t) => t <= 1/1000 ? 'Freezes splashes, birds and fast action.' : t <= 1/250 ? 'Freezes people walking and most everyday motion.' : t <= 1/60 ? 'Fine for still scenes when handheld.' : t <= 1/15 ? 'Hold steady: movement starts to blur.' : 'Tripod time. Moving lights turn into trails.';
+  const isoNote = (i) => i <= 400 ? 'Daylight. Clean and smooth.' : i <= 3200 ? 'Indoors and at night. Still clean on the M100.' : i <= 6400 ? 'Grain starts to show.' : 'Very grainy, for when you have no other choice.';
+  function update() {
+    const f = AP[$('rAp').value], t = SH[$('rSh').value], iso = ISO[$('rIso').value];
+    const off = Math.log2(iso / 400) + Math.log2(t * 125) - Math.log2((f * f) / (5.6 * 5.6));
+    $('oAp').textContent = 'f/' + f; $('oSh').textContent = shTxt(t); $('oIso').textContent = iso;
+    $('nAp').textContent = apNote(f); $('nSh').textContent = shNote(t); $('nIso').textContent = isoNote(iso);
+    const b = Math.min(Math.max(Math.pow(2, off * .55), .12), 3.2);
+    const motion = t > 1/30 ? Math.min(Math.log2(t * 30) * 1.6 + 1.2, 7) : 0;
+    $('tvSharp').style.filter = `brightness(${b}) blur(${motion}px)`;
+    $('tvBlur').style.filter = `brightness(${b}) blur(${Math.max(0, (8 - f) * 1.4) + motion}px)`;
+    $('tvBlur').style.opacity = f < 8 ? 1 : 0;
+    $('tvGrain').style.opacity = Math.min(Math.max((Math.log2(iso / 400)) * .14, 0), .75);
+    $('tvStamp').textContent = `f/${f}  ${shTxt(t)}  ISO ${iso}`;
+    const c = Math.max(-3, Math.min(3, off));
+    $('needle').style.left = `calc(6px + ${(c + 3) / 6} * (100% - 12px))`;
+    $('meterTxt').textContent = Math.abs(off) < .5 ? 'Exposed just right' : off > 0 ? `Too bright by ${off.toFixed(1)} stops` : `Too dark by ${(-off).toFixed(1)} stops`;
+  }
+  ['rAp', 'rSh', 'rIso'].forEach((id) => $(id).addEventListener('input', update));
+  window.setCamPreview = (src) => { $('tvSharp').src = src; $('tvBlur').src = src; };
+  update();
+  const MODES = [
+    ['A+', 'Scene Intelligent Auto', 'The camera reads the scene and sets everything. Point, shoot, done.', 'Good for: handing the camera to a friend'],
+    ['CA', 'Creative Assist', 'Simple sliders for background blur, brightness, contrast and colour, without the jargon.', 'Good for: learning what the dials do'],
+    ['P', 'Program', 'The camera picks aperture and shutter speed; you still control ISO, white balance and exposure compensation.', 'Good for: quick shooting with some control'],
+    ['Tv', 'Shutter priority', 'You choose the shutter speed and the camera picks the aperture.', 'Good for: motion, dancers, traffic, light trails'],
+    ['Av', 'Aperture priority', 'You choose the aperture and the camera handles the rest. The best place to start.', 'Good for: portraits, street, everyday'],
+    ['M', 'Manual', 'You set aperture, shutter speed and ISO yourself. Watch the meter.', 'Good for: night shots on a tripod, tricky light'],
+    ['SCN', 'Scene modes', 'Presets like portrait, landscape, food, night and self-portrait.', 'Good for: a fast shortcut for a specific scene'],
+  ];
+  const dial = $('mdial'), n = MODES.length;
+  const R = () => dial.clientWidth * .4; let curM = 4;
+  addEventListener('resize', () => pick(curM));
+  dial.innerHTML = MODES.map(([k], i) => `<button role="tab" data-m="${i}" style="transform:rotate(${i * 360 / n}deg) translateY(${-R()}px) rotate(${-i * 360 / n}deg)">${k}</button>`).join('');
+  function pick(i) {
+    curM = i;
+    dial.style.transform = `rotate(${-i * 360 / n}deg)`;
+    dial.querySelectorAll('button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.style.transform = `rotate(${k * 360 / n}deg) translateY(${-R()}px) rotate(${-k * 360 / n + i * 360 / n}deg)`; });
+    const [, t, d, g] = MODES[i]; const c = $('mcard'); c.querySelector('b').textContent = t; c.querySelector('p').textContent = d; c.querySelector('small').textContent = g;
+  }
+  dial.addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) pick(+b.dataset.m); });
+  pick(4);
 })();
 
 load();
