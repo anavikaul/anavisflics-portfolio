@@ -98,16 +98,21 @@ html:not(.hpage) .reach{display:none!important}.hpage .hero,.hpage #work,.hpage 
 .pin.empty{background:#0b0b0b}
 .leaflet-tooltip.ptip{background:#f4f4f2;color:#111;border:0;border-radius:0;box-shadow:0 6px 16px #0008;font:600 18px/1 var(--hand);padding:6px 10px}
 .leaflet-tooltip.ptip::before{display:none}
-.city{padding:28px 0 36px;border-top:1px solid #ffffff14}
-.city header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:16px;position:static;background:none;backdrop-filter:none;padding:0}
-.city h3{margin:0;font:400 clamp(28px,4vw,44px)/1.05 var(--display)}
-.city h3 em{font:italic 400 .8em var(--ital);color:var(--dim)}
-.city .ll{font:14px var(--stamp);color:var(--edge);letter-spacing:.08em}
-.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin}
-.row button{flex:none;width:clamp(150px,22vw,240px);aspect-ratio:4/5;border:0;padding:0;background:#000;position:relative;scroll-snap-align:start;overflow:hidden}
-.row img{width:100%;height:100%;object-fit:cover;filter:var(--look);transition:transform .5s}
-.row button:hover img{transform:scale(1.04)}
-.city .none{color:var(--dim);font-style:italic}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(36px,5vw,56px) clamp(20px,3vw,32px);padding-top:8px}
+.ccard{display:block;width:100%;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer}
+.pile{position:relative;aspect-ratio:1/1;margin-bottom:18px}
+.pr{position:absolute;inset:9% 12% 9%;background:#f1efe8;padding:7px 7px 26px;box-shadow:0 8px 20px #000b;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--look);background:#222}
+.pr:nth-child(1){transform:rotate(-8deg) translate(-6%,2%)}.pr:nth-child(2){transform:rotate(5deg) translate(6%,-1%)}.pr:nth-child(3){transform:rotate(-1.5deg)}
+.ccard:hover .pr:nth-child(1),.ccard:focus-visible .pr:nth-child(1){transform:rotate(-16deg) translate(-20%,4%)}.ccard:hover .pr:nth-child(2),.ccard:focus-visible .pr:nth-child(2){transform:rotate(13deg) translate(20%,-2%)}.ccard:hover .pr:nth-child(3),.ccard:focus-visible .pr:nth-child(3){transform:rotate(0) translateY(-4%) scale(1.04)}
+.clabel{display:grid;gap:2px}.clabel h3{margin:0;font:400 clamp(26px,3vw,34px)/1.05 var(--display);filter:url(#ink)}.clabel em{font:italic 400 18px var(--ital);color:var(--dim)}
+.clabel .ll{font:12px var(--stamp);color:var(--edge);letter-spacing:.08em;margin-top:4px}
+.cmodal{position:fixed;inset:0;z-index:90;background:#070707f2;overflow-y:auto;padding:clamp(16px,4vw,48px)}
+.cm-in{max-width:1240px;margin:0 auto}.cm-in header{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:0 50px 18px 0;background:none;backdrop-filter:none;border-bottom:1px solid #ffffff22;margin-bottom:22px}
+.cm-in h3{margin:0;font:400 clamp(34px,5vw,60px)/1 var(--display);filter:url(#ink)}.cm-in h3 em{font:italic 400 .7em var(--ital);color:var(--dim)}.cm-in .ll{font:13px var(--stamp);color:var(--edge);letter-spacing:.08em}
+.cm-x{position:fixed;top:clamp(14px,3vw,34px);right:clamp(14px,3vw,34px);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#000;color:#fff;font-size:22px;cursor:pointer;z-index:91}
+.cm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cm-grid button{position:relative;aspect-ratio:1;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}.cm-grid img{width:100%;height:100%;object-fit:cover;filter:var(--look);transition:transform .4s}.cm-grid button:hover img{transform:scale(1.05)}
 
 /* ---------- Analog layers ---------- */
 /* moving film grain over everything */
@@ -331,7 +336,7 @@ if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classLis
   <section class="coords" id="coordinates" hidden>
     <div class="cwrap">
       <h2>By the <em class="it">coordinates.</em></h2>
-      <p class="cnote">Everywhere I've been. Solid pins have photos: tap one to jump to that city.</p>
+      <p class="cnote">Everywhere I've been. Solid pins have photos. Tap a pin or a pile to flip through that city.</p>
     </div>
     <div class="mapwrap"><div class="map" id="map" aria-label="Map of places Anavi has been"></div><div class="tally" id="tally" hidden><b id="tallyN">0</b><span>/ 195</span><small>countries</small></div></div>
     <div class="passport" id="passport" hidden>
@@ -467,6 +472,7 @@ if (/^\/camera\/?$/.test(location.pathname)) { document.documentElement.classLis
 
 <div class="loupe" id="loupe" aria-hidden="true"></div>
 
+<div class="cmodal" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden><button class="cm-x" id="cmX" aria-label="Close">×</button><div class="cm-in"><header><h3 id="cmTitle"></h3><span class="ll" id="cmMeta"></span></header><div class="cm-grid" id="cmGrid"></div></div></div>
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <div class="stage" id="stage"></div>
   <div class="meta">
@@ -687,7 +693,7 @@ $('deal').addEventListener('click', layoutTable);
 /* ---------- Viewer ---------- */
 let cur = 0, sub = 0;
 function openViewer(i) { cur = (i + items.length) % items.length; sub = 0; $('viewer').hidden = false; document.body.style.overflow = 'hidden'; show(); $('close').focus(); }
-function closeViewer() { $('viewer').hidden = true; document.body.style.overflow = ''; $('stage').innerHTML = ''; }
+function closeViewer() { $('viewer').hidden = true; document.body.style.overflow = $('cmodal') && !$('cmodal').hidden ? 'hidden' : ''; $('stage').innerHTML = ''; }
 function show() {
   const p = items[cur];
   const parts = p.children?.length ? p.children : [p];
@@ -763,9 +769,22 @@ async function renderPlaces() {
     places.forEach((pl, k) => (pl.dates || []).forEach(([a, b]) => { const s0 = dayStart(a), e0 = dayEnd(b || a); if (t >= s0 && t <= e0 && (best < 0 || e0 - s0 < width)) { best = k; width = e0 - s0; } }));
     if (best >= 0) groups[best].push(i);
   });
-  $('cities').innerHTML = places.map((pl, k) => pl.pinOnly ? '' : `<article class="city" id="city-${k}"><header><h3>${esc(pl.city)}${pl.country ? ` <em>${esc(pl.country)}</em>` : ''}</h3><span class="ll">${fmtLL(+pl.lat, +pl.lng)} · ${groups[k].length} frame${groups[k].length === 1 ? '' : 's'}</span></header>` +
-    (groups[k].length ? `<div class="row">${groups[k].map((i) => `<button data-i="${i}" aria-label="Open photo from ${esc(pl.city)}"><img src="${esc(items[i].src)}" alt="" loading="lazy"><span class="stampd">${dstamp(items[i].time)}</span></button>`).join('')}</div>` : '<p class="none">Photos from here coming soon.</p>') + '</article>').join('');
-  $('cities').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) openViewer(+b.dataset.i); });
+  const pick3 = (g) => (g.length <= 3 ? g : [g[Math.floor(g.length * .66)], g[Math.floor(g.length * .33)], g[0]]);
+  $('cities').innerHTML = places.map((pl, k) => pl.pinOnly || !groups[k].length ? '' : `<button class="ccard" id="city-${k}" data-k="${k}" aria-label="${esc(pl.city)}: ${groups[k].length} photos"><div class="pile">${pick3(groups[k]).map((i) => `<div class="pr"><img src="${esc(items[i].src)}" alt="" loading="lazy"></div>`).join('')}</div>` +
+    `<div class="clabel"><h3>${esc(pl.city)}</h3>${pl.country ? `<em>${esc(pl.country)}</em>` : ''}<span class="ll">${fmtLL(+pl.lat, +pl.lng)} · ${groups[k].length} frame${groups[k].length === 1 ? '' : 's'}</span></div></button>`).join('');
+  const openCity = (k) => {
+    const pl = places[k];
+    $('cmTitle').innerHTML = `${esc(pl.city)}${pl.country ? ` <em>${esc(pl.country)}</em>` : ''}`;
+    $('cmMeta').textContent = `${fmtLL(+pl.lat, +pl.lng)} · ${groups[k].length} frame${groups[k].length === 1 ? '' : 's'}`;
+    $('cmGrid').innerHTML = groups[k].map((i) => `<button data-i="${i}" aria-label="Open photo from ${esc(pl.city)}"><img src="${esc(items[i].src)}" alt="" loading="lazy"><span class="stampd">${dstamp(items[i].time)}</span></button>`).join('');
+    $('cmodal').hidden = false; $('cmodal').scrollTop = 0; document.body.style.overflow = 'hidden'; $('cmX').focus();
+  };
+  const closeCity = () => { $('cmodal').hidden = true; document.body.style.overflow = ''; };
+  $('cities').addEventListener('click', (e) => { const c = e.target.closest('[data-k]'); if (c) openCity(+c.dataset.k); });
+  $('cmGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) openViewer(+b.dataset.i); });
+  $('cmX').addEventListener('click', closeCity);
+  $('cmodal').addEventListener('click', (e) => { if (e.target === $('cmodal')) closeCity(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cmodal').hidden && $('viewer').hidden) closeCity(); }, true);
   const nations = new Set(places.map((pl) => pl.nation || pl.country || pl.city));
   $('tallyN').textContent = nations.size; $('tally').hidden = false;
   $('coordinates').hidden = false;
@@ -779,7 +798,7 @@ async function renderPlaces() {
     const pts = places.map((pl, k) => {
       const m = L.marker([+pl.lat, +pl.lng], {icon: L.divIcon({className: '', html: `<div class="pin${groups[k].length ? '' : ' empty'}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8]})}).addTo(map);
       m.bindTooltip(esc(pl.city) + (pl.pinOnly ? ' <em>· been here</em>' : ''), {className: 'ptip', direction: 'top', offset: [0, -10]});
-      m.on('click', () => { const el = document.getElementById('city-' + k); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+      m.on('click', () => { if (!pl.pinOnly && groups[k].length) openCity(k); });
       return [+pl.lat, +pl.lng];
     });
     if (pts.length === 1) map.setView(pts[0], 5); else map.fitBounds(pts, {padding: [40, 40], maxZoom: 6});
