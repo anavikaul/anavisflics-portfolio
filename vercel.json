@@ -1,5 +1,23 @@
 {
-  "functions": { "api/feed.js": { "maxDuration": 60 } },
-  "crons": [{ "path": "/api/refresh-token", "schedule": "0 9 * * *" }],
-  "rewrites": [{ "source": "/coordinates", "destination": "/index.html" }]
+  "functions": {
+    "api/feed.js": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/refresh-token",
+      "schedule": "0 9 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/coordinates",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    }
+  ]
 }

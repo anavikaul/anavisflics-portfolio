@@ -34,7 +34,7 @@ em.it{font:italic 400 1.06em/1 var(--ital)}
 .cwrap,.cities{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .coords h2{margin:0 0 10px;font:400 clamp(40px,7vw,84px)/1 var(--display);filter:url(#ink)}
 .mapwrap{position:relative;max-width:1240px;margin:0 auto 56px}.mapwrap .map{margin:0 auto}.tally{position:absolute;right:18px;bottom:18px;z-index:500;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.35);padding:10px 14px 8px;font-family:"Share Tech Mono",monospace;color:#fff;text-align:right;line-height:1;pointer-events:none}.tally b{font-family:Gloock,serif;font-weight:400;font-size:44px}.tally span{font-size:18px;margin-left:6px;opacity:.75}.tally small{display:block;font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-top:6px;opacity:.75}
-.cpage .hero,.cpage #work,.cpage #about,.cpage .counter{display:none!important}.cpage #coordinates{padding-top:clamp(20px,3vw,36px);border-top:0;min-height:80vh}.cpage #navCoords{text-decoration:underline;text-underline-offset:6px}
+.cpage .hero,.cpage #work,.cpage #about,.cpage .counter{display:none!important}.cpage #coordinates{padding-top:clamp(20px,3vw,36px);border-top:0;min-height:80vh}.cpage #navCoords,.apage #navAbout{text-decoration:underline;text-underline-offset:6px}.apage .hero,.apage #work,.apage .counter{display:none!important}.apage #about{padding-top:clamp(20px,3vw,36px);border-top:0;min-height:80vh}html:not(.apage) #about{display:none!important}
 .cnote{color:var(--dim);font-size:17px;margin:0 0 28px}
 .map{height:clamp(320px,55vh,560px);max-width:1240px;margin:0 auto 56px;background:#111;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
 @media(min-width:1300px){.map{border:1px solid #ffffff1a}}
@@ -221,7 +221,8 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
 }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script>if (/^\/coordinates\/?$/.test(location.pathname)) { document.documentElement.classList.add('cpage'); document.title = 'By the coordinates · Anavi Kaul Photography'; }</script>
+<script>if (/^\/coordinates\/?$/.test(location.pathname)) { document.documentElement.classList.add('cpage'); document.title = 'By the coordinates · Anavi Kaul Photography'; }
+if (/^\/about\/?$/.test(location.pathname)) { document.documentElement.classList.add('apage'); document.title = 'About · Anavi Kaul Photography'; }</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></svg>
@@ -230,7 +231,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
   <nav>
     <a href="/#work">Work</a>
     <a href="/coordinates" id="navCoords">Coordinates</a>
-    <a href="/#about">About</a>
+    <a href="/about" id="navAbout">About</a>
     <button class="bulb" id="bulb" aria-pressed="false" title="Toggle the safelight"><i></i>Safelight</button>
   </nav>
 </header>
