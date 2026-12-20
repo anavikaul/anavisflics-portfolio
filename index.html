@@ -29,6 +29,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 em.it{font:italic 400 1.06em/1 var(--ital)}
 .kicker{font:italic 400 22px/1 var(--ital);color:var(--dim);padding:0 clamp(16px,4vw,40px);margin:0 0 14px}
 .caps{font:500 12px/1 var(--body);letter-spacing:.32em;text-transform:uppercase}
+/* ---------- By the coordinates ---------- */
+.coords{padding:clamp(56px,9vw,110px) 0 clamp(24px,4vw,40px);border-top:1px solid #ffffff14}
+.cwrap,.cities{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.coords h2{margin:0 0 10px;font:400 clamp(40px,7vw,84px)/1 var(--display);filter:url(#ink)}
+.cnote{color:var(--dim);font-size:17px;margin:0 0 28px}
+.map{height:clamp(320px,55vh,560px);max-width:1240px;margin:0 auto 56px;background:#111;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a}
+@media(min-width:1300px){.map{border:1px solid #ffffff1a}}
+.map .leaflet-tile-pane{filter:grayscale(1) contrast(1.1)}
+.leaflet-container{background:#0b0b0b;font:14px var(--body)}
+.leaflet-control-attribution{background:#000a!important;color:#888!important}.leaflet-control-attribution a{color:#bbb!important}
+.leaflet-bar a{background:#111!important;color:#eee!important;border-color:#333!important}
+.pin{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #0b0b0b;box-shadow:0 0 0 2px #fff,0 0 14px #fff8}
+.pin.empty{background:#0b0b0b}
+.leaflet-tooltip.ptip{background:#f4f4f2;color:#111;border:0;border-radius:0;box-shadow:0 6px 16px #0008;font:600 18px/1 var(--hand);padding:6px 10px}
+.leaflet-tooltip.ptip::before{display:none}
+.city{padding:28px 0 36px;border-top:1px solid #ffffff14}
+.city header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:16px;position:static;background:none;backdrop-filter:none;padding:0}
+.city h3{margin:0;font:400 clamp(28px,4vw,44px)/1.05 var(--display)}
+.city h3 em{font:italic 400 .8em var(--ital);color:var(--dim)}
+.city .ll{font:14px var(--stamp);color:var(--edge);letter-spacing:.08em}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin}
+.row button{flex:none;width:clamp(150px,22vw,240px);aspect-ratio:4/5;border:0;padding:0;background:#000;position:relative;scroll-snap-align:start;overflow:hidden}
+.row img{width:100%;height:100%;object-fit:cover;filter:var(--look);transition:transform .5s}
+.row button:hover img{transform:scale(1.04)}
+.city .none{color:var(--dim);font-style:italic}
+
 /* ---------- Analog layers ---------- */
 /* moving film grain over everything */
 .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:95;opacity:.13;mix-blend-mode:overlay;
@@ -192,6 +218,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></svg>
@@ -199,6 +226,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
   <a class="logo" href="#top">Anavi Kaul <span>Photography</span></a>
   <nav>
     <a href="#work">Work</a>
+    <a href="#coordinates">Coordinates</a>
     <a href="#about">About</a>
     <button class="bulb" id="bulb" aria-pressed="false" title="Toggle the safelight"><i></i>Safelight</button>
   </nav>
@@ -235,6 +263,15 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
     <div class="sheet" id="sheet"></div>
     <div id="sentinel" class="caps more">Loading more frames…</div>
     <div class="table" id="table" hidden><button class="deal" id="deal">Deal new prints</button><div class="tip">Drag prints around. Double-click or tap one to view it.</div></div>
+  </section>
+
+  <section class="coords" id="coordinates" hidden>
+    <div class="cwrap">
+      <h2>By the <em class="it">coordinates.</em></h2>
+      <p class="cnote">Everywhere I've pointed a camera. Tap a pin to jump to that city.</p>
+    </div>
+    <div class="map" id="map" aria-label="Map of places Anavi has photographed"></div>
+    <div class="cities" id="cities"></div>
   </section>
 
   <section class="about" id="about">
@@ -356,6 +393,7 @@ function render() {
 
   layoutTable();
   autoDevelop();
+  renderPlaces();
 }
 
 /* Frames nearest the middle of the strip develop on their own (touch screens have no hover) */
@@ -507,6 +545,53 @@ $('bulb').addEventListener('click', () => {
 }
 moreIO.observe($('sentinel'));
 $('yr').textContent = new Date().getFullYear();
+/* ---------- By the coordinates ---------- */
+// Places live in places.json. Each place: city, country, lat, lng, optional "dates" ranges and "posts" links.
+const shortcode = (u) => (String(u || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1];
+const fmtLL = (lat, lng) => `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(4)}° ${lng >= 0 ? 'E' : 'W'}`;
+const dayStart = (d) => new Date(d + (d.length <= 7 ? '-01' : '') + 'T00:00:00Z').getTime();
+const dayEnd = (d) => { if (!d || d === 'now') return Infinity; if (d.length <= 7) { const [y, m] = d.split('-').map(Number); return Date.UTC(y, m, 1) - 1; } return new Date(d + 'T23:59:59Z').getTime(); };
+let placesRendered = false;
+async function renderPlaces() {
+  if (placesRendered) return;
+  let places = [];
+  try { const r = await fetch('places.json', {cache: 'no-cache'}); if (r.ok) places = await r.json(); } catch {}
+  places = (Array.isArray(places) ? places : []).filter((p) => p && p.city && isFinite(p.lat) && isFinite(p.lng));
+  if (!places.length) return;
+  placesRendered = true;
+  // assign each post to one place: an explicit link wins, otherwise the narrowest matching date range
+  const byCode = new Map();
+  places.forEach((pl, k) => (pl.posts || []).forEach((u) => { const c = shortcode(u); if (c) byCode.set(c, k); }));
+  const groups = places.map(() => []);
+  items.forEach((it, i) => {
+    const c = shortcode(it.link);
+    if (c && byCode.has(c)) { groups[byCode.get(c)].push(i); return; }
+    const t = new Date(it.time).getTime(); if (!isFinite(t)) return;
+    let best = -1, width = Infinity;
+    places.forEach((pl, k) => (pl.dates || []).forEach(([a, b]) => { const s0 = dayStart(a), e0 = dayEnd(b || a); if (t >= s0 && t <= e0 && (best < 0 || e0 - s0 < width)) { best = k; width = e0 - s0; } }));
+    if (best >= 0) groups[best].push(i);
+  });
+  $('cities').innerHTML = places.map((pl, k) => `<article class="city" id="city-${k}"><header><h3>${esc(pl.city)}${pl.country ? ` <em>${esc(pl.country)}</em>` : ''}</h3><span class="ll">${fmtLL(+pl.lat, +pl.lng)} · ${groups[k].length} frame${groups[k].length === 1 ? '' : 's'}</span></header>` +
+    (groups[k].length ? `<div class="row">${groups[k].map((i) => `<button data-i="${i}" aria-label="Open photo from ${esc(pl.city)}"><img src="${esc(items[i].src)}" alt="" loading="lazy"><span class="stampd">${dstamp(items[i].time)}</span></button>`).join('')}</div>` : '<p class="none">Photos from here coming soon.</p>') + '</article>').join('');
+  $('cities').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) openViewer(+b.dataset.i); });
+  $('coordinates').hidden = false;
+  // map (Leaflet + CARTO tiles, rendered in black and white)
+  const s1 = document.createElement('script');
+  s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s1.onload = () => {
+    const map = L.map('map', {scrollWheelZoom: false, worldCopyJump: true});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom: 18, subdomains: 'abcd', attribution: '&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+    const pts = places.map((pl, k) => {
+      const m = L.marker([+pl.lat, +pl.lng], {icon: L.divIcon({className: '', html: `<div class="pin${groups[k].length ? '' : ' empty'}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8]})}).addTo(map);
+      m.bindTooltip(esc(pl.city), {className: 'ptip', direction: 'top', offset: [0, -10]});
+      m.on('click', () => document.getElementById('city-' + k).scrollIntoView({behavior: 'smooth', block: 'start'}));
+      return [+pl.lat, +pl.lng];
+    });
+    if (pts.length === 1) map.setView(pts[0], 5); else map.fitBounds(pts, {padding: [40, 40], maxZoom: 6});
+  };
+  document.body.appendChild(s1);
+}
+
 load();
 }
 </script>
