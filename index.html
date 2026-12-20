@@ -151,8 +151,10 @@ body.safelight .bulb i{background:#ff2200;box-shadow:0 0 14px 4px #ff2200}
 .stats b{display:block;font:400 50px/1 var(--display);color:var(--ink)}
 .stats small{color:var(--dim);font-size:14px}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b0b0b;font-family:var(--type);text-decoration:none;padding:14px 22px;border-radius:99px;font-weight:600;min-height:44px}
-.avatar{justify-self:center;width:min(100%,380px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--film);box-shadow:0 0 0 2px var(--edge),0 0 80px #ffffff14}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{position:relative;justify-self:center;width:100%;max-width:620px;background:#f4f4f2;padding:12px 12px 44px;transform:rotate(1.5deg);box-shadow:0 24px 60px #000a}
+.avatar img{width:100%;height:auto;display:block}
+.avatar .tape{top:-12px}
+.avatar figcaption{position:absolute;left:14px;right:14px;bottom:10px;font:600 22px/1 var(--hand);color:#222}
 footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid #ffffff14}
 
 /* Viewer */
@@ -243,7 +245,7 @@ footer{padding:28px clamp(16px,4vw,40px);color:var(--dim);font:14px var(--type);
       </div>
       <a class="cta" id="igLink" href="https://www.instagram.com/anavisflics/" rel="noopener">Follow @anavisflics</a>
     </div>
-    <div class="avatar"><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" loading="lazy"></div>
+    <figure class="avatar" style="margin:0"><i class="tape"></i><img id="avatar" src="about.jpg" alt="Anavi Kaul smiling under a stone archway" width="1600" height="898" loading="lazy"><figcaption>the one behind the camera</figcaption></figure>
   </section>
 </main>
 
