@@ -52,6 +52,28 @@ export async function takeById(key, id) {
   return null;
 }
 
+// anavikaul.com shows this site under /photography and calls these APIs from there.
+// Public reads (feed, approved guestbook notes) are open to any origin; form posts only from these sites.
+const ORIGINS = new Set([
+  'https://anavikaul.com', 'https://www.anavikaul.com',
+  'http://localhost:8000', 'http://127.0.0.1:8000',
+]);
+
+// Sets CORS headers. Returns true when it has answered a preflight request, so the handler can stop.
+export function cors(req, res) {
+  const origin = String(req.headers.origin || '');
+  if (req.method === 'GET') res.setHeader('Access-Control-Allow-Origin', '*');
+  else if (ORIGINS.has(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.status(204).end();
+    return true;
+  }
+  return false;
+}
+
 export function send(res, status, data) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');

@@ -1,10 +1,11 @@
 // Prints and shoot enquiries. Saved to Redis for the private /admin inbox,
 // and optionally emailed if RESEND_API_KEY and NOTIFY_EMAIL are set (the address stays server-side).
-import { redis, hasStore, readJson, clean, looksLikeBot, rateLimited, uid, send } from './_util.js';
+import { redis, hasStore, readJson, clean, looksLikeBot, rateLimited, uid, send , cors } from './_util.js';
 
 const KINDS = { prints: 'Prints', shoot: 'Book a shoot', other: 'Something else' };
 
 export default async function handler(req, res) {
+  if (cors(req, res)) return;
   if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
   if (!hasStore) return send(res, 503, { error: 'The form is not switched on yet.' });
   const b = await readJson(req);

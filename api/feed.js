@@ -14,6 +14,8 @@ async function ig(url) {
 }
 
 export default async function handler(req, res) {
+  // Public data: anavikaul.com/photography reads it cross-origin.
+  res.setHeader('Access-Control-Allow-Origin', '*');
   try {
     const rec = await getToken();
     if (!rec) return res.status(503).json({ error: 'IG_ACCESS_TOKEN is not set yet.' });

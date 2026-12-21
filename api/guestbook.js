@@ -1,8 +1,9 @@
 // The darkroom wall. GET returns approved notes; POST adds a note to the pending pile,
 // which only shows on the site once it is approved in /admin.
-import { redis, hasStore, readJson, clean, looksLikeBot, rateLimited, uid, send, listJson } from './_util.js';
+import { redis, hasStore, readJson, clean, looksLikeBot, rateLimited, uid, send, listJson , cors } from './_util.js';
 
 export default async function handler(req, res) {
+  if (cors(req, res)) return;
   if (!hasStore) return send(res, 503, { error: 'The guestbook is not switched on yet.', notes: [] });
   if (req.method === 'GET') {
     const notes = (await listJson('gb:approved', 120)).map(({ id, at, name, place, note }) => ({ id, at, name, place, note }));
